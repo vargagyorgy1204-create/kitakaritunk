@@ -1,8 +1,0 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="900" viewBox="0 0 1600 900">
-  <rect width="1600" height="900" fill="#161616"/>
-  <rect x="48" y="48" width="1504" height="804" rx="32" fill="none" stroke="#FFD21E" stroke-width="3" stroke-dasharray="14 18" opacity=".5"/>
-  <g font-family="system-ui, sans-serif" fill="#FFD21E">
-    <text x="96" y="780" font-size="76" font-weight="800">Iroda</text>
-    <text x="96" y="824" font-size="30" fill="#fff">Ide kerül a fotó</text>
-  </g>
-</svg>

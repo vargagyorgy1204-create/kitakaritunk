@@ -191,9 +191,16 @@ i.icon { display: inline-block; }
 .hotspot-tip { position: absolute; bottom: calc(100% + 10px); left: 50%; translate: -50% 0; width: max-content; max-width: 260px; display: none; padding: 12px 16px; border-radius: var(--r-mid); background: #fff; color: var(--ink); font-size: 14px; line-height: 1.45; box-shadow: 0 16px 32px -12px rgba(0,0,0,.5); }
 .hotspot-tip strong { display: block; margin-bottom: 2px; font-family: var(--display); font-size: 17px; line-height: 1.25; }
 .hotspot.open .hotspot-tip { display: block; animation: pop var(--slow) var(--ease-pop); }
-.hotspot.below .hotspot-tip { bottom: auto; top: calc(100% + 10px); }
-.hotspot.right .hotspot-tip { left: auto; right: 0; translate: none; }
-.hotspot.left .hotspot-tip { left: 0; translate: none; }
+/* Card placement, chosen per spot so an open card never hides another button. */
+@media (min-width: 600px) {
+  .hotspot.below .hotspot-tip { bottom: auto; top: calc(100% + 10px); }
+  .hotspot.right .hotspot-tip { left: auto; right: 0; translate: none; }
+  .hotspot.left .hotspot-tip { left: 0; translate: none; }
+  .hotspot.to-left .hotspot-tip, .hotspot.to-right .hotspot-tip { top: 50%; bottom: auto; translate: 0 -50%; }
+  .hotspot.to-left .hotspot-tip { left: auto; right: calc(100% + 10px); }
+  .hotspot.to-right .hotspot-tip { left: calc(100% + 10px); right: auto; }
+  .hotspot.end .hotspot-tip { top: auto; bottom: 0; translate: none; }  /* for spots near the bottom edge */
+}
 .room-hint { display: none; }
 
 /* Pinned: the stage stays put while the tall track scrolls past (15 steps). */
