@@ -1,6 +1,8 @@
 document.addEventListener('DOMContentLoaded', function () {
   var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
+  if (window.lucide) window.lucide.createIcons();
+
   /* ---------- Mobile menu ---------- */
   var hamburger = document.querySelector('.hamburger');
   var mobileNav = document.querySelector('.mobile-nav');
@@ -18,17 +20,16 @@ document.addEventListener('DOMContentLoaded', function () {
       });
     });
   }
-    /* ---------- Location contact buttons ---------- */
-    document.querySelectorAll('.location-action').forEach(function (action) {
-      action.addEventListener('click', function () {
-        document.querySelectorAll('.location-action').forEach(function (currentAction) {
-          var isActive = currentAction === action;
-          currentAction.classList.toggle('active', isActive);
-          currentAction.setAttribute('aria-pressed', isActive ? 'true' : 'false');
-        });
-      });
+  /* ---------- Demo social buttons: a small pop, nothing opens ---------- */
+  document.querySelectorAll('.social-btn').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      if (reduceMotion || !btn.animate) return;
+      btn.animate(
+        [{ transform: 'scale(1)' }, { transform: 'scale(1.25)' }, { transform: 'scale(1)' }],
+        { duration: 280, easing: 'ease-out' }
+      );
     });
-
+  });
 
   /* ---------- Side panel (slide-in menu, desktop hamburger) ---------- */
   var hamburgerToggle = document.querySelector('.hamburger-toggle');
@@ -227,19 +228,6 @@ document.addEventListener('DOMContentLoaded', function () {
     revealEls.forEach(function (el) { el.classList.add('is-visible'); });
   }
 
-  /* ---------- Otthon / Iroda pill toggle (all instances stay in sync) ---------- */
-  var modePills = document.querySelectorAll('.toggle-pill:not(.pricing-toggle) .pill-btn');
-  modePills.forEach(function (btn) {
-    btn.addEventListener('click', function () {
-      var mode = btn.getAttribute('data-mode');
-      document.querySelectorAll('.toggle-pill:not(.pricing-toggle) .pill-btn').forEach(function (b) {
-        var active = b.getAttribute('data-mode') === mode;
-        b.classList.toggle('active', active);
-        b.setAttribute('aria-selected', active ? 'true' : 'false');
-      });
-    });
-  });
-
   /* ---------- Pricing toggle (Előfizetéssel / Egyszeri) ---------- */
   var billingPills = document.querySelectorAll('.pricing-toggle .pill-btn');
   var priceEls = document.querySelectorAll('.price-card .price');
@@ -362,25 +350,28 @@ document.addEventListener('DOMContentLoaded', function () {
     }
   }
 
-  /* ---------- Header CTA scroll target ---------- */
+  /* ---------- CTA scroll targets: price cards -> contact, others -> pricing ---------- */
   document.querySelectorAll('.cta-btn').forEach(function (btn) {
-    if (!btn.closest('.price-card') && btn.type === 'button' && !btn.getAttribute('data-bound')) {
-      btn.addEventListener('click', function () {
-        var pricing = document.getElementById('arak');
-        if (pricing) pricing.scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth' });
-      });
-    }
+    btn.addEventListener('click', function () {
+      var target = document.getElementById(btn.closest('.price-card') ? 'kapcsolat' : 'arak');
+      if (mobileNav && mobileNav.classList.contains('open')) hamburger.click();
+      if (target) target.scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth' });
+    });
   });
 });
 
 /* ---------- Sticky floating CTA badge (.fab-cta) ----------
-   Visible from the very top of the page (including within the hero)
-   and stays visible throughout the rest of the page — no scroll-based
-   show/hide trigger. Position, hover pulse and click-to-scroll (via
-   the generic .cta-btn handler above) are all handled by CSS/markup
-   already; this just switches on the .fab-cta--visible class. */
+   Visible throughout the page, but steps aside while the footer's
+   bottom strip is on screen so it never covers the concept notice. */
 (function () {
   var fab = document.querySelector('.fab-cta');
   if (!fab) return;
   fab.classList.add('fab-cta--visible');
+  var footerBottom = document.querySelector('.footer-bottom');
+  if (!footerBottom || !('IntersectionObserver' in window)) return;
+  new IntersectionObserver(function (entries) {
+    var covered = entries[entries.length - 1].isIntersecting;
+    fab.classList.toggle('fab-cta--visible', !covered);
+    fab.inert = covered;
+  }).observe(footerBottom);
 })();
