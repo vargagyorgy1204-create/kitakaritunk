@@ -19,8 +19,8 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="images/opt/favicon-32.png" type="image/png" sizes="32x32">
 <link rel="apple-touch-icon" href="images/opt/apple-touch-icon.png">
-<link rel="preload" as="image" href="images/opt/hero-tall.webp" media="(max-width: 599px), (min-width: 900px)" fetchpriority="high">
-<link rel="preload" as="image" href="images/opt/hero-wide.webp" media="(min-width: 600px) and (max-width: 899px)" fetchpriority="high">
+<link rel="preload" as="image" href="images/opt/hero-720.webp" imagesrcset="images/opt/hero-480.webp 480w, images/opt/hero-720.webp 720w, images/opt/hero-1120.webp 1120w" imagesizes="(min-width: 900px) 580px, 92vw" media="(max-width: 599px), (min-width: 900px)" fetchpriority="high">
+<link rel="preload" as="image" href="images/opt/hero-square-900.webp" imagesrcset="images/opt/hero-square-900.webp 900w, images/opt/hero-square-1400.webp 1400w" imagesizes="92vw" media="(min-width: 600px) and (max-width: 899px)" fetchpriority="high">
 <link rel="preload" href="fonts/bricolage-grotesque-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/bricolage-grotesque-latin-ext-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/figtree-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
@@ -30,7 +30,7 @@
   // Hide an already-closed promo bar before first paint.
   try { if (sessionStorage.getItem('promoBarClosed')) document.documentElement.classList.add('promo-closed'); } catch (e) {}
 </script>
-<script defer src="https://unpkg.com/lucide@latest/dist/umd/lucide.js"></script>
+<script defer src="https://unpkg.com/lucide@1.73.0/dist/umd/lucide.min.js" integrity="sha384-DdDSdhkTpRzHOpRXj0iG8b2rBu5xPWN5SFqnCEZ0YKb/Yh1Ymmc9PVsYEZZOq40r" crossorigin="anonymous"></script>
 <script defer src="vendor/gsap.min.js"></script>
 <script defer src="vendor/ScrollTrigger.min.js"></script>
 <script defer src="vendor/lenis.min.js"></script>
@@ -83,8 +83,8 @@
     <div class="stage">
       <div class="stage-photo">
         <picture>
-          <source media="(min-width: 600px) and (max-width: 899px)" srcset="images/opt/hero-wide.webp" width="1200" height="800">
-          <img src="images/opt/hero-tall.webp" width="640" height="800" alt="Takarító gumikesztyűben, sárga szivaccsal ablakot tisztít" fetchpriority="high">
+          <source media="(min-width: 600px) and (max-width: 899px)" srcset="images/opt/hero-square-900.webp 900w, images/opt/hero-square-1400.webp 1400w" sizes="92vw" width="1400" height="1400">
+          <img src="images/opt/hero-720.webp" srcset="images/opt/hero-480.webp 480w, images/opt/hero-720.webp 720w, images/opt/hero-1120.webp 1120w" sizes="(min-width: 900px) 580px, 92vw" width="1120" height="1390" alt="Mosolygó takarító sárga gumikesztyűben, kezében szórófejes flakon és törlőkendő" fetchpriority="high">
         </picture>
       </div>
       <div class="mess" aria-hidden="true"><span class="fly fly--1"><span class="chip">por</span></span><span class="fly fly--2"><span class="chip">vízkő</span></span><span class="fly fly--3"><span class="chip">zsírfolt</span></span><span class="fly fly--4"><span class="chip">morzsa</span></span><span class="fly fly--5"><span class="chip">pormacska</span></span></div>

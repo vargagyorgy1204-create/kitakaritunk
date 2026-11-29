@@ -11,3 +11,7 @@ VarBro portfolio demo. A CONCEPT, not a real client. Static HTML/CSS/JS, GitHub 
 - Lighthouse and extra viewports only when the prompt says "FULL CHECK".
 - Keep reports short.
 - Screenshots go in `audit/` (gitignored).
+
+## Icons
+
+- Lucide is pinned (`lucide@1.73.0`, `dist/umd/lucide.min.js`, with an SRI hash in `index.html`). Do not switch it back to `@latest`; this overrides the global rule. To upgrade, change the version and the hash together.

@@ -123,7 +123,7 @@ i.icon { display: inline-block; }
 .stage { position: relative; }
 .stage-photo { overflow: hidden; border-radius: var(--r-big); aspect-ratio: 4 / 5; background: var(--ink); }
 .stage-photo picture, .stage-photo img { width: 100%; height: 100%; }
-.stage-photo img { object-fit: cover; }
+.stage-photo img { object-fit: cover; object-position: 50% 24%; }  /* keeps the face in frame on short screens */
 .mess { position: absolute; inset: 0; pointer-events: none; }
 .fly { position: absolute; }
 .chip { display: block; padding: 8px 18px; border-radius: var(--r-pill); background: #fff; font-family: var(--display); font-size: 20px; font-weight: 800; box-shadow: 0 8px 0 -2px rgba(0,0,0,.18); }
@@ -294,7 +294,7 @@ html.lenis, html.lenis body { height: auto; }
   .feature-grid, .price-grid, .team-grid, .review-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 @media (min-width: 600px) and (max-width: 899px) {
-  .stage-photo { aspect-ratio: 3 / 2; }
+  .stage-photo { aspect-ratio: 1; }
 }
 @media (min-width: 720px) {
   .phone span { display: inline; }
