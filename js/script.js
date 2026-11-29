@@ -12,8 +12,7 @@
   if (promo && !document.documentElement.classList.contains('promo-closed')) {
     var slides = $$('.promo-slide', promo);
     var box = $('.promo-slides', promo);
-    var pause = $('.promo-pause', promo);
-    var current = 0, timer = null, userPaused = false, hovered = false, focused = false;
+    var current = 0, timer = null, hovered = false, focused = false;
     var setInert = function () { slides.forEach(function (s, i) { s.inert = i !== current; }); };
     var show = function (index) {
       var old = slides[current];
@@ -26,7 +25,7 @@
       setInert();
     };
     var sync = function () {
-      var run = !reduceMotion && !userPaused && !hovered && !focused;
+      var run = !reduceMotion && !hovered && !focused;
       clearInterval(timer);
       timer = run ? setInterval(function () { show(current + 1); }, 4000) : null;
       box.setAttribute('aria-live', run ? 'off' : 'polite');
@@ -35,12 +34,6 @@
     promo.addEventListener('pointerleave', function (e) { if (e.pointerType === 'mouse') { hovered = false; sync(); } });
     box.addEventListener('focusin', function (e) { focused = e.target.matches(':focus-visible'); sync(); });
     box.addEventListener('focusout', function () { focused = false; sync(); });
-    pause.addEventListener('click', function () {
-      userPaused = !userPaused;
-      pause.classList.toggle('is-paused', userPaused);
-      pause.setAttribute('aria-label', userPaused ? 'Váltakozás folytatása' : 'Váltakozás szüneteltetése');
-      sync();
-    });
     $('.promo-prev', promo).addEventListener('click', function () { show(current - 1); });
     $('.promo-next', promo).addEventListener('click', function () { show(current + 1); });
     $('.promo-close', promo).addEventListener('click', function () {
@@ -92,61 +85,78 @@
     buttons.forEach(function (b) { b.setAttribute('aria-pressed', String(b === active)); });
   };
 
-  /* ---------- Room photo and hotspots ---------- */
-  var rooms = {
-    konyha: { img: 'kitchen', alt: 'Konyha takarítás közben', spots: [[28, 32, 'Páraelszívó eleje, szekrényfrontok letörlése'], [52, 62, 'Munkalap fertőtlenítése, tűzhely tisztítása'], [78, 45, 'Edények elmosogatása, szemét kivitele']] },
-    szobak: { img: 'bedroom', alt: 'Hálószoba takarítás közben', spots: [[26, 28, 'Üvegfelületek, tükrök tisztítása'], [50, 68, 'Könnyű tárgyak és alattuk lévő felület, porszívózás/felmosás az ágy alatt'], [74, 42, 'Ágy megvetése, felületek rendbetétele, padló porszívózása/felmosása']] },
-    furdoszoba: { img: 'bathroom', alt: 'Fürdőszoba takarítás közben', spots: [[30, 58, 'WC fertőtlenítése, csaptelepek fényesítése'], [58, 30, 'Padló porszívózása, felmosása; kád tisztítása'], [80, 62, 'Vízkő eltávolítása, mosdókagyló tisztítása']] },
-    bejarat: { img: null, alt: 'Bejárat / Előszoba takarítás közben', spots: [[22, 30, 'Bejárati ajtó és tok letörlése'], [50, 74, 'Cipők elrendezése, cipőtartó polc letörlése'], [80, 30, 'Padló porszívózása, felmosása']] }
-  };
-  var roomImage = document.getElementById('roomImage');
-  var hotspots = document.getElementById('roomHotspots');
-  var renderSpots = function (room) {
-    hotspots.textContent = '';
-    room.spots.forEach(function (spot) {
-      var wrap = document.createElement('div');
-      wrap.className = 'hotspot' + (spot[0] >= 65 ? ' right' : spot[0] <= 35 ? ' left' : '');
-      wrap.style.left = spot[0] + '%';
-      wrap.style.top = spot[1] + '%';
-      var btn = document.createElement('button');
-      btn.type = 'button';
-      btn.setAttribute('aria-label', spot[2]);
-      btn.setAttribute('aria-expanded', 'false');
-      var tip = document.createElement('div');
-      tip.className = 'hotspot-tip';
-      tip.textContent = spot[2];
-      btn.addEventListener('click', function () {
-        var open = !wrap.classList.contains('open');
-        $$('.hotspot', hotspots).forEach(function (w) {
-          w.classList.remove('open');
-          $('button', w).setAttribute('aria-expanded', 'false');
-        });
-        wrap.classList.toggle('open', open);
-        btn.setAttribute('aria-expanded', String(open));
-      });
-      wrap.appendChild(btn);
-      wrap.appendChild(tip);
-      hotspots.appendChild(wrap);
+  /* ---------- Room tour: tabs and hotspots; on tall desktop screens scrolling drives it ---------- */
+  var tour = $('.tour');
+  var views = $$('.room-view', tour);
+  var roomTabs = $$('.room-tab', tour);
+  var openSpot = function (spot) {
+    $$('.hotspot', tour).forEach(function (s) {
+      s.classList.toggle('open', s === spot);
+      $('button', s).setAttribute('aria-expanded', String(s === spot));
     });
   };
-  var roomTabs = $$('.room-tab');
-  roomTabs.forEach(function (tab) {
+  var showRoom = function (index) {
+    views.forEach(function (v, i) {
+      v.classList.toggle('is-active', i === index);
+      v.inert = i !== index;
+    });
+    press(roomTabs, roomTabs[index]);
+  };
+
+  var pinQuery = window.matchMedia('(min-width: 900px) and (min-height: 640px) and (prefers-reduced-motion: no-preference)');
+  var stick = $('.tour-stick', tour);
+  var bar = $('.tour-progress span', tour);
+  var nativeTimeline = window.CSS && CSS.supports('animation-timeline', 'scroll()') && CSS.supports('animation-range', '0% 100%');
+  var PER_ROOM = 3, STEPS = views.length * PER_ROOM, step = -1;
+  var track = function () { return tour.offsetHeight - stick.offsetHeight; };
+  var stickTop = function () { return parseFloat(getComputedStyle(stick).top) || 0; };
+  var follow = function () {
+    if (!tour.classList.contains('is-pinned')) return;
+    var done = Math.min(1, Math.max(0, (stickTop() - tour.getBoundingClientRect().top) / track()));
+    if (!nativeTimeline) bar.style.transform = 'scaleX(' + done + ')';
+    var next = Math.min(STEPS - 1, Math.floor(done * STEPS));
+    if (next === step) return;
+    step = next;
+    var room = Math.floor(step / PER_ROOM);
+    showRoom(room);
+    openSpot($$('.hotspot', views[room])[step % PER_ROOM]);
+  };
+  var setPin = function () {
+    tour.classList.toggle('is-pinned', pinQuery.matches);
+    step = -1;
+    openSpot(null);
+    follow();
+    if (window.ScrollTrigger) window.ScrollTrigger.refresh();
+  };
+  window.addEventListener('scroll', follow, { passive: true });
+  window.addEventListener('resize', follow);
+  pinQuery.addEventListener('change', setPin);
+  setPin();
+
+  roomTabs.forEach(function (tab, index) {
     tab.addEventListener('click', function () {
-      var room = rooms[tab.dataset.room];
-      press(roomTabs, tab);
-      if (room.img) {
-        var base = 'images/opt/room-' + room.img;
-        roomImage.srcset = base + '-720.webp 720w, ' + base + '-1200.webp 1200w';
-        roomImage.src = base + '-720.webp';
+      if (tour.classList.contains('is-pinned')) {
+        // Jump to this room's first step; the images crossfade.
+        var start = tour.getBoundingClientRect().top + window.scrollY - stickTop();
+        step = -1;
+        window.scrollTo({ top: start + track() * (index * PER_ROOM + 0.5) / STEPS, behavior: 'instant' });
+        follow();
       } else {
-        roomImage.removeAttribute('srcset');
-        roomImage.src = 'images/placeholder-entry.svg';
+        showRoom(index);
+        openSpot(null);
       }
-      roomImage.alt = room.alt;
-      renderSpots(room);
     });
   });
-  renderSpots(rooms.konyha);
+  $$('.hotspot', tour).forEach(function (spot) {
+    $('button', spot).addEventListener('click', function () { openSpot(spot.classList.contains('open') ? null : spot); });
+  });
+  document.addEventListener('keydown', function (e) {
+    var open = e.key === 'Escape' && $('.hotspot.open', tour);
+    if (!open) return;
+    var hadFocus = tour.contains(document.activeElement);
+    openSpot(null);
+    if (hadFocus) $('button', open).focus();
+  });
 
   /* ---------- Price toggle ---------- */
   var bills = $$('.bill');
@@ -209,6 +219,6 @@
       fab.classList.toggle('is-visible', !hide);
       fab.inert = hide;
     });
-    $$('.hero, .contact, .footer-bottom').forEach(function (el) { io.observe(el); });
+    $$('.hero, .tour, .contact, .footer-bottom').forEach(function (el) { io.observe(el); });
   }
 })();
