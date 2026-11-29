@@ -13,6 +13,8 @@
     var slides = $$('.promo-slide', promo);
     var box = $('.promo-slides', promo);
     var current = 0, timer = null, hovered = false, focused = false;
+    // One cycle: every message once, then back to the second (the VarBro one) and stay there.
+    var turns = slides.length, rest = 1;
     var setInert = function () { slides.forEach(function (s, i) { s.inert = i !== current; }); };
     var show = function (index) {
       var old = slides[current];
@@ -25,9 +27,13 @@
       setInert();
     };
     var sync = function () {
-      var run = !reduceMotion && !hovered && !focused;
+      var run = !reduceMotion && !hovered && !focused && turns > 0;
       clearInterval(timer);
-      timer = run ? setInterval(function () { show(current + 1); }, 4000) : null;
+      timer = run ? setInterval(function () {
+        turns -= 1;
+        show(turns ? current + 1 : rest);
+        if (!turns) sync();
+      }, 4000) : null;
       box.setAttribute('aria-live', run ? 'off' : 'polite');
     };
     promo.addEventListener('pointerenter', function (e) { if (e.pointerType === 'mouse') { hovered = true; sync(); } });
