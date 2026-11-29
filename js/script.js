@@ -137,7 +137,7 @@
     row.scrollLeft += tab.getBoundingClientRect().left + tab.offsetWidth / 2 - row.getBoundingClientRect().left - row.clientWidth / 2;
   };
 
-  var pinQuery = window.matchMedia('(min-width: 900px) and (min-height: 640px) and (prefers-reduced-motion: no-preference)');
+  var pinQuery = window.matchMedia('(min-width: 900px) and (min-height: 520px) and (prefers-reduced-motion: no-preference)');
   var stick = $('.tour-stick', tour);
   var bar = $('.tour-progress span', tour);
   var nativeTimeline = window.CSS && CSS.supports('animation-timeline', 'scroll()') && CSS.supports('animation-range', '0% 100%');

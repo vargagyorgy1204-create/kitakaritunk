@@ -230,7 +230,9 @@ i.icon { display: inline-block; }
 .tour-section:has(.is-pinned) { padding: 0; }
 .tour.is-pinned { height: calc(100svh - 72px + 15 * 30svh); view-timeline: --tour block; view-timeline-inset: 72px 0; }
 .is-pinned .tour-stick { position: sticky; top: 72px; display: flex; align-items: center; height: calc(100svh - 72px); }
-.is-pinned .room { max-height: 75svh; }
+.tour.is-pinned { --stage: max(360px, min(75svh, 100svh - 180px)); }
+.is-pinned .tour-inner { width: min(100%, var(--stage) * 2.5); margin: 0 auto; }
+.is-pinned .room { height: min(var(--stage), (100vw - 64px) * 9 / 16); aspect-ratio: auto; }
 .is-pinned .tour-progress { display: block; }
 @keyframes fill { to { transform: scaleX(1); } }
 @supports ((animation-timeline: scroll()) and (animation-range: 0% 100%)) {
