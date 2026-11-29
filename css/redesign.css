@@ -8,7 +8,7 @@
 
 /* ===== A "Ki vele!": one yellow field, black type, mess that gets thrown out ===== */
 .a-hero { background: var(--x-yellow); }
-.a-grid { display: grid; gap: 32px; padding-top: 24px; padding-bottom: 40px; }
+.x-wrap.a-grid { display: grid; gap: 32px; padding-top: 24px; padding-bottom: 40px; }
 .a-copy { display: flex; flex-direction: column; align-items: flex-start; gap: 20px; }
 .a-hero .x-title { font-size: clamp(42px, 12.4vw, 92px); line-height: 0.98; letter-spacing: -0.035em; }
 .a-stage { position: relative; }
@@ -23,7 +23,7 @@
 .a-fly--4 { right: 2%; bottom: 34%; transform: rotate(-7deg); }
 .a-fly--5 { left: 34%; bottom: -14px; transform: rotate(-4deg); }
 @media (min-width: 900px) {
-  .a-grid { grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); align-items: center; gap: 48px; min-height: min(calc(100svh - 116px), 780px); padding-bottom: 32px; }
+  .x-wrap.a-grid { grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); align-items: center; gap: 48px; min-height: min(calc(100svh - 116px), 780px); padding-bottom: 32px; }
   .a-hero .x-title { font-size: clamp(60px, 7.4vw, 112px); }
   .a-photo { aspect-ratio: auto; height: min(calc(100svh - 180px), 680px); min-height: 440px; max-height: none; }
   .a-fly--1 { left: -36px; }
