@@ -281,6 +281,35 @@ i.icon { display: inline-block; }
 .points .icon { width: 26px; height: 26px; }
 .safety p { font-size: 19px; }
 
+/* ===== Quality photo: a card that turns flat as it arrives, with a yellow shape behind ===== */
+.depth { position: relative; isolation: isolate; margin: 0 16px 16px 0; view-timeline: --depth block; }
+.depth-shape { position: absolute; z-index: -1; inset: 0; border-radius: var(--r-big); background: var(--yellow); translate: 16px 16px; }
+.depth-tilt { position: relative; overflow: hidden; border-radius: var(--r-big); transform: perspective(1200px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)); transition: transform var(--fast) ease-out; }
+.depth-tilt img { border-radius: 0; }
+.depth-glare { position: absolute; inset: -40%; background: radial-gradient(closest-side, rgba(255,255,255,.5), transparent); translate: var(--gx, 0%) var(--gy, 0%); opacity: 0; transition: opacity var(--slow), translate var(--fast) ease-out; pointer-events: none; }
+.depth.is-tilting .depth-glare { opacity: 1; }
+@media (prefers-reduced-motion: no-preference) {
+  @supports ((animation-timeline: view()) and (animation-range: entry)) {
+    .depth-card { animation: depth-in cubic-bezier(.3, .55, .35, 1) both; animation-timeline: --depth; animation-range: entry 0% cover 48%; }
+    .depth-tilt img { scale: 1.12; animation: depth-drift linear both; animation-timeline: --depth; }
+    .depth-shape { animation: depth-shape linear both; animation-timeline: --depth; }
+    @media (max-width: 899px) {
+      .depth-card { animation-name: depth-in-small; }
+      .depth-shape { animation-name: depth-shape-small; }
+    }
+  }
+}
+@keyframes depth-in { from { transform: perspective(1200px) translateZ(-60px) rotateY(-14deg) rotateX(6deg); } to { transform: perspective(1200px) translateZ(0) rotateY(0deg) rotateX(0deg); } }
+@keyframes depth-in-small { from { transform: perspective(1200px) translateZ(-30px) rotateY(-7deg) rotateX(3deg); } to { transform: perspective(1200px) translateZ(0) rotateY(0deg) rotateX(0deg); } }
+@keyframes depth-drift { from { translate: 0 -6%; } to { translate: 0 6%; } }
+@keyframes depth-shape { from { translate: 16px 70px; } to { translate: 16px -36px; } }
+@keyframes depth-shape-small { from { translate: 12px 36px; } to { translate: 12px -12px; } }
+
+/* Text link with a highlighter stroke. */
+.marker { display: inline-flex; align-items: center; min-height: 44px; font-weight: 700; color: var(--ink); text-decoration: none; }
+.marker span { padding: 0 4px; background: linear-gradient(var(--yellow), var(--yellow)) no-repeat 0 100% / 100% 45%; transition: background-size var(--fast) ease; }
+.marker:hover span, .marker:focus-visible span { background-size: 100% 100%; }
+
 /* ===== Team ===== */
 .team-grid { display: grid; gap: 16px; margin-bottom: 24px; }
 .member { position: relative; display: block; width: 100%; aspect-ratio: 4 / 5; padding: 0; border: 0; border-radius: var(--r-big); overflow: hidden; background: var(--ink); color: #fff; text-align: left; cursor: pointer; }

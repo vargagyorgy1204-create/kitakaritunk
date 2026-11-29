@@ -196,6 +196,28 @@
     if (hadFocus) $('button', open).focus();
   });
 
+  /* ---------- Quality photo: gentle tilt and glare following a mouse ---------- */
+  if (!reduceMotion && window.matchMedia('(hover: hover) and (pointer: fine)').matches) {
+    $$('.depth').forEach(function (box) {
+      var card = $('.depth-tilt', box);
+      var set = function (x, y) {   // -0.5 .. 0.5 from the middle; 12deg across gives 6deg at the edges
+        card.style.setProperty('--ry', (x * 12) + 'deg');
+        card.style.setProperty('--rx', (y * -12) + 'deg');
+        card.style.setProperty('--gx', (x * 70) + '%');
+        card.style.setProperty('--gy', (y * 70) + '%');
+      };
+      box.addEventListener('pointermove', function (e) {
+        var r = box.getBoundingClientRect();
+        box.classList.add('is-tilting');
+        set((e.clientX - r.left) / r.width - 0.5, (e.clientY - r.top) / r.height - 0.5);
+      });
+      box.addEventListener('pointerleave', function () {
+        box.classList.remove('is-tilting');
+        set(0, 0);
+      });
+    });
+  }
+
   /* ---------- Price toggle ---------- */
   var bills = $$('.bill');
   bills.forEach(function (btn) {
