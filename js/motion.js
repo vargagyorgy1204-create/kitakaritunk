@@ -1,7 +1,12 @@
-// Motion for direction A. With reduced motion (or without GSAP) the page is simply static.
+// One motion system, "out with the mess": things pop in with a quick bounce, dirt gets flung out,
+// and everything replays when you come back to it. With reduced motion (or without GSAP)
+// the page stays in its finished state: nothing below runs.
 (function () {
-  if (!window.gsap || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  if (!window.gsap || !window.ScrollTrigger || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
   gsap.registerPlugin(ScrollTrigger);
+
+  var IN = 0.45, OUT = 0.7, STAGGER = 0.07, POP = 'back.out(1.7)';
+  var wide = window.matchMedia('(min-width: 900px)').matches;
 
   // Smooth scrolling for mouse users only; touch keeps native scrolling.
   if (window.Lenis && window.matchMedia('(hover: hover) and (pointer: fine)').matches) {
@@ -10,24 +15,82 @@
     gsap.ticker.add(function (time) { lenis.raf(time * 1000); });
     gsap.ticker.lagSmoothing(0);
   }
-  var wide = window.matchMedia('(min-width: 900px)').matches;
 
-  // Entrance: headline lands, then the mess pops up around the photo.
-  gsap.from('.x-title span, .x-sub, .x-actions, .x-rating', { y: 36, autoAlpha: 0, duration: 0.7, stagger: 0.08, ease: 'power4.out' });
-  gsap.from('.a-photo', { scale: 0.92, autoAlpha: 0, duration: 0.8, ease: 'power3.out' });
-  gsap.from('.a-chip', { scale: 0, rotation: -25, duration: 0.5, delay: 0.45, stagger: 0.09, ease: 'back.out(2.2)' });
+  // Run "play" whenever the element comes into view (from either side), "reset" once it is fully gone.
+  function replay(el, play, reset) {
+    ScrollTrigger.create({ trigger: el, start: 'top 92%', end: 'bottom 8%', onEnter: play, onEnterBack: play });
+    ScrollTrigger.create({ trigger: el, start: 'top bottom', end: 'bottom top', onLeave: reset, onLeaveBack: reset });
+  }
 
-  // Scroll: "ki!" - every bit of mess is flung out of the screen.
-  var range = wide ? { start: 0, end: 380 } : { trigger: '.a-stage', start: 'top 45%', end: 'center 20%' };
-  var out = [[-1.0, -0.2, -50], [0.7, -0.45, 40], [-0.9, 0.35, 35], [0.8, 0.15, -40], [0.55, 0.6, 55]];
-  gsap.utils.toArray('.a-fly').forEach(function (el, i) {
+  /* ---------- Hero ---------- */
+  // Transform only for the headline and photo, so the first paint is not delayed.
+  gsap.from('.hero h1 span, .hero-sub, .actions, .hero-rating', { y: 28, duration: IN, stagger: STAGGER, ease: POP });
+  gsap.from('.stage-photo', { scale: 0.94, duration: IN, ease: POP });
+  gsap.from('.chip', { scale: 0, rotation: -25, duration: IN, delay: 0.3, stagger: STAGGER, ease: POP });
+
+  // "Ki!": scrolling flings every bit of mess out of the screen; scrolling up brings it back.
+  var range = wide ? { start: 0, end: 380 } : { trigger: '.stage', start: 'top 45%', end: 'center 20%' };
+  var out = [[-1.0, -0.2, -200], [0.7, -0.45, 160], [-0.9, 0.35, 140], [0.8, 0.15, -160], [0.55, 0.6, 220]];
+  gsap.utils.toArray('.fly').forEach(function (el, i) {
     gsap.to(el, {
       x: function () { return out[i][0] * window.innerWidth; },
       y: function () { return out[i][1] * window.innerHeight; },
-      rotation: out[i][2] * 4, ease: 'power1.in',
+      rotation: out[i][2], ease: 'power1.in',
       scrollTrigger: Object.assign({ scrub: 0.4, invalidateOnRefresh: true }, range)
     });
   });
-  gsap.fromTo('.a-photo img', { scale: 1.12, yPercent: -4 }, { yPercent: 4, ease: 'none',
-    scrollTrigger: { trigger: '.a-stage', start: 'top bottom', end: 'bottom top', scrub: true } });
+
+  /* ---------- Items pop in ---------- */
+  // Opacity (not visibility) so hidden items stay reachable by keyboard; focus shows them at once.
+  gsap.utils.toArray('[data-pop]').forEach(function (el) {
+    var order = Array.prototype.indexOf.call(el.parentElement.children, el);
+    var tween = gsap.fromTo(el, { opacity: 0, y: 40, scale: 0.92 },
+      { opacity: 1, y: 0, scale: 1, duration: IN, delay: (order % 4) * STAGGER, ease: POP, paused: true, clearProps: 'transform' });
+    replay(el, function () { tween.play(); }, function () { tween.pause(0); });
+    el.addEventListener('focusin', function () { tween.progress(1); });
+  });
+
+  /* ---------- Headings kick up dust ---------- */
+  gsap.utils.toArray('[data-dust]').forEach(function (el) {
+    el.style.position = 'relative';
+    var bits = [];
+    for (var i = 0; i < 9; i++) {
+      var bit = document.createElement('span');
+      bit.className = 'dust';
+      bit.setAttribute('aria-hidden', 'true');
+      bit.style.left = (4 + i * 5) + '%';
+      bit.style.top = '45%';
+      el.appendChild(bit);
+      bits.push(bit);
+    }
+    var burst = gsap.fromTo(bits,
+      { x: 0, y: 0, opacity: 1, scale: function (i) { return 0.5 + (i % 3) * 0.4; } },
+      { x: function (i) { return (i - 4) * 26; }, y: function (i) { return (i % 2 ? 1 : -1) * (50 + (i % 3) * 26); },
+        opacity: 0, scale: 0.2, duration: OUT, ease: 'power3.out', paused: true, immediateRender: false });
+    replay(el, function () { burst.restart(); }, function () { burst.pause(0); gsap.set(bits, { opacity: 0 }); });
+  });
+
+  /* ---------- Task list: each task ticks as it scrolls up, and its grime flies off ---------- */
+  gsap.utils.toArray('.task').forEach(function (task) {
+    task.classList.remove('is-done');
+    ScrollTrigger.create({
+      trigger: task, start: 'top 68%',
+      onEnter: function () { task.classList.add('is-done'); },
+      onLeaveBack: function () { task.classList.remove('is-done'); }
+    });
+  });
+
+  /* ---------- Counter ---------- */
+  var counter = document.querySelector('.counter');
+  var state = { value: 0 };
+  var count = gsap.to(state, {
+    value: Number(counter.dataset.target), duration: 1.4, ease: 'power2.out', paused: true,
+    onUpdate: function () { counter.textContent = Math.round(state.value); }
+  });
+  counter.textContent = '0';
+  replay(counter, function () { count.play(); }, function () { count.pause(0); counter.textContent = '0'; });
+
+  // Images and opened panels change the page height; keep trigger positions right.
+  window.addEventListener('load', function () { ScrollTrigger.refresh(); });
+  document.addEventListener('toggle', function () { ScrollTrigger.refresh(); }, true);
 })();

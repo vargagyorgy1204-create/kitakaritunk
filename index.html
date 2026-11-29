@@ -6,603 +6,423 @@
 <title>kitakarítunk kft. — Takarítási szolgáltatás Budapesten</title>
 <meta name="description" content="kitakarítunk kft. — koncepció weboldal: otthon- és irodatakarítás, nagytakarítás, felújítás utáni takarítás és ablaktisztítás Budapesten.">
 <meta name="robots" content="noindex">
-<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🧼</text></svg>">
+<meta name="theme-color" content="#FFD21E">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="hu_HU">
+<meta property="og:title" content="kitakarítunk kft. — Takarítási szolgáltatás Budapesten">
+<meta property="og:description" content="kitakarítunk kft. — koncepció weboldal: otthon- és irodatakarítás, nagytakarítás, felújítás utáni takarítás és ablaktisztítás Budapesten.">
+<meta property="og:url" content="https://vargagyorgy1204-create.github.io/kitakaritunk/">
+<meta property="og:image" content="https://vargagyorgy1204-create.github.io/kitakaritunk/og-image.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Kitakarítunk az otthonában. Koncepció weboldal.">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="images/opt/favicon-32.png" type="image/png" sizes="32x32">
+<link rel="apple-touch-icon" href="images/opt/apple-touch-icon.png">
+<link rel="preload" as="image" href="images/opt/hero-tall.webp" media="(max-width: 599px), (min-width: 900px)" fetchpriority="high">
+<link rel="preload" as="image" href="images/opt/hero-wide.webp" media="(min-width: 600px) and (max-width: 899px)" fetchpriority="high">
+<link rel="preload" href="fonts/bricolage-grotesque-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/bricolage-grotesque-latin-ext-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/figtree-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/figtree-latin-ext-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="css/style.css">
-<link rel="stylesheet" href="vendor/lenis.css">
-<link rel="stylesheet" href="css/redesign.css">
 <script>
   // Hide an already-closed promo bar before first paint.
   try { if (sessionStorage.getItem('promoBarClosed')) document.documentElement.classList.add('promo-closed'); } catch (e) {}
 </script>
+<script defer src="https://unpkg.com/lucide@latest/dist/umd/lucide.js"></script>
+<script defer src="vendor/gsap.min.js"></script>
+<script defer src="vendor/ScrollTrigger.min.js"></script>
+<script defer src="vendor/lenis.min.js"></script>
+<script defer src="js/script.js"></script>
+<script defer src="js/motion.js"></script>
 </head>
-<body class="dir-a">
+<body>
+<a class="skip" href="#tartalom">Ugrás a tartalomra</a>
 
-<!-- ===================== PROMO BAR ===================== -->
-<div class="promo-bar" id="promoBar" role="region" aria-roledescription="körhinta" aria-label="Hírek és ajánlatok">
-  <div class="container promo-bar-inner">
+<div class="promo-bar" role="region" aria-roledescription="körhinta" aria-label="Hírek és ajánlatok">
+  <div class="wrap promo-inner">
     <button type="button" class="promo-btn promo-prev" aria-label="Előző üzenet"><i data-lucide="chevron-left" class="icon icon--sm" aria-hidden="true"></i></button>
-    <div class="promo-slides" id="promoSlides" aria-live="off">
-      <div class="promo-slide is-active">
-        <i data-lucide="megaphone" class="icon icon--sm" aria-hidden="true"></i>
-        <span class="promo-text promo-long">Ide kerülhet az Ön akciója vagy hirdetése — például −15% az első takarításra.</span>
-        <span class="promo-text promo-short">Itt lehet az Ön akciója: −15%</span>
-      </div>
-      <div class="promo-slide">
-        <i data-lucide="code-xml" class="icon icon--sm" aria-hidden="true"></i>
-        <span class="promo-text promo-b-long">Ezt a weboldalt a VarBro készítette</span>
-        <span class="promo-text promo-b-short">Készítette a VarBro</span>
-        <a class="promo-link" href="https://varbro.pro" target="_blank" rel="noopener">→ varbro.pro</a>
-      </div>
-      <div class="promo-slide">
-        <i data-lucide="heart" class="icon icon--sm" aria-hidden="true"></i>
-        <span class="promo-text promo-c-long">Kövessen minket!</span>
-        <span class="promo-text promo-c-short">Kövessen!</span>
-        <span class="promo-socials"><button type="button" class="social-btn promo-social" aria-label="Facebook (demó)"><span aria-hidden="true">FB</span></button><button type="button" class="social-btn promo-social" aria-label="Instagram (demó)"><span aria-hidden="true">IG</span></button><button type="button" class="social-btn promo-social" aria-label="TikTok (demó)"><span aria-hidden="true">TT</span></button></span>
-      </div>
-      <div class="promo-slide">
-        <i data-lucide="calendar-days" class="icon icon--sm" aria-hidden="true"></i>
-        <span class="promo-text promo-long">Itt egy fontos hír is helyet kaphat — például az ünnepi nyitvatartás.</span>
-        <span class="promo-text promo-short">Ide jöhet hír: ünnepi nyitvatartás</span>
-      </div>
-    </div>
+    <div class="promo-slides" aria-live="off"><div class="promo-slide is-active"><i data-lucide="megaphone" class="icon icon--sm" aria-hidden="true"></i><span class="promo-text promo-long">Ide kerülhet az Ön akciója vagy hirdetése — például −15% az első takarításra.</span><span class="promo-text promo-short">Itt lehet az Ön akciója: −15%</span></div><div class="promo-slide"><i data-lucide="code-xml" class="icon icon--sm" aria-hidden="true"></i><span class="promo-text promo-b-long">Ezt a weboldalt a VarBro készítette</span><span class="promo-text promo-b-short">Készítette a VarBro</span><a class="promo-link" href="https://varbro.pro" target="_blank" rel="noopener">→ varbro.pro</a></div><div class="promo-slide"><i data-lucide="heart" class="icon icon--sm" aria-hidden="true"></i><span class="promo-text promo-c-long">Kövessen minket!</span><span class="promo-text promo-c-short">Kövessen!</span><span class="promo-socials"><button type="button" class="social-btn promo-social" aria-label="Facebook (demó)" data-abbr="FB"></button><button type="button" class="social-btn promo-social" aria-label="Instagram (demó)" data-abbr="IG"></button><button type="button" class="social-btn promo-social" aria-label="TikTok (demó)" data-abbr="TT"></button></span></div><div class="promo-slide"><i data-lucide="calendar-days" class="icon icon--sm" aria-hidden="true"></i><span class="promo-text promo-long">Itt egy fontos hír is helyet kaphat — például az ünnepi nyitvatartás.</span><span class="promo-text promo-short">Ide jöhet hír: ünnepi nyitvatartás</span></div></div>
     <button type="button" class="promo-btn promo-next" aria-label="Következő üzenet"><i data-lucide="chevron-right" class="icon icon--sm" aria-hidden="true"></i></button>
-    <button type="button" class="promo-btn promo-pause" aria-label="Váltakozás szüneteltetése"><span class="promo-icon-pause"><i data-lucide="pause" class="icon icon--sm" aria-hidden="true"></i></span><span class="promo-icon-play"><i data-lucide="play" class="icon icon--sm" aria-hidden="true"></i></span></button>
+    <button type="button" class="promo-btn promo-pause" aria-label="Váltakozás szüneteltetése"><span class="when-playing"><i data-lucide="pause" class="icon icon--sm" aria-hidden="true"></i></span><span class="when-paused"><i data-lucide="play" class="icon icon--sm" aria-hidden="true"></i></span></button>
     <button type="button" class="promo-btn promo-close" aria-label="Sáv bezárása"><i data-lucide="x" class="icon icon--sm" aria-hidden="true"></i></button>
   </div>
 </div>
 
-<!-- ===================== HEADER ===================== -->
-<header class="x-header" id="top">
-  <div class="x-wrap x-bar">
-    <a href="#top" class="x-logo">kitakarítunk <small>kft</small></a>
-    <nav class="x-nav" aria-label="Szolgáltatások">
-      <a href="#hogyan-takaritunk">Felújítás utáni takarítás</a>
-      <a href="#seo-content">Nagytakarítás</a>
-      <a href="#arak">Fenntartó takarítás</a>
-      <a href="#seo-content">Vegytisztítás</a>
-      <a href="#seo-content">Ablaktisztítás</a>
-    </nav>
-    <a href="tel:+36300000000" class="x-phone" aria-label="Telefon: +36 30 000 0000">
-      <i data-lucide="phone" class="icon" aria-hidden="true"></i><span>+36 30 000 0000</span>
-    </a>
-    <a href="#kapcsolat" class="x-btn x-head-cta">Ajánlatot kérek</a>
-    <button type="button" class="hamburger" aria-label="Menü megnyitása" aria-expanded="false" aria-controls="menu">
-      <b class="x-open"><i data-lucide="menu" class="icon icon--lg" aria-hidden="true"></i></b>
-      <b class="x-shut"><i data-lucide="x" class="icon icon--lg" aria-hidden="true"></i></b>
+<header class="header" id="top">
+  <div class="wrap bar">
+    <a href="#top" class="logo"><img src="images/opt/logo-80.webp" width="40" height="40" alt=""><span>kitakarítunk <small>kft</small></span></a>
+    <nav class="nav" aria-label="Szolgáltatások"><a href="#hogyan-takaritunk">Felújítás utáni takarítás</a><a href="#seo-content">Nagytakarítás</a><a href="#arak">Fenntartó takarítás</a><a href="#seo-content">Vegytisztítás</a><a href="#seo-content">Ablaktisztítás</a></nav>
+    <a href="tel:+36300000000" class="phone" aria-label="Telefon: +36 30 000 0000"><i data-lucide="phone" class="icon " aria-hidden="true"></i><span>+36 30 000 0000</span></a>
+    <a href="#kapcsolat" class="btn head-cta">Ajánlatot kérek</a>
+    <button type="button" class="hamburger" aria-label="Menü" aria-expanded="false" aria-controls="menu">
+      <span class="when-closed"><i data-lucide="menu" class="icon icon--lg" aria-hidden="true"></i></span><span class="when-open"><i data-lucide="x" class="icon icon--lg" aria-hidden="true"></i></span>
     </button>
   </div>
-  <div class="mobile-nav" id="menu">
-      <a href="#hogyan-takaritunk">Felújítás utáni takarítás</a>
-      <a href="#seo-content">Nagytakarítás</a>
-      <a href="#arak">Fenntartó takarítás</a>
-      <a href="#seo-content">Vegytisztítás</a>
-      <a href="#seo-content">Ablaktisztítás</a>
-      <a href="#szolgaltatasaink">Szolgáltatások</a>
-      <a href="#arak">Árak</a>
-      <a href="#velemenyek">Vélemények</a>
-      <a href="#gyik">GYIK</a>
-      <a href="tel:+36300000000">+36 30 000 0000</a>
-      <button type="button" class="cta-btn x-btn">Takarítást rendelek</button>
-  </div>
+  <nav class="menu" id="menu" aria-label="Menü" inert>
+    <a href="#hogyan-takaritunk">Felújítás utáni takarítás</a><a href="#seo-content">Nagytakarítás</a><a href="#arak">Fenntartó takarítás</a><a href="#seo-content">Vegytisztítás</a><a href="#seo-content">Ablaktisztítás</a><a href="#szolgaltatasaink">Szolgáltatások</a><a href="#arak">Árak</a><a href="#velemenyek">Vélemények</a><a href="#gyik">GYIK</a>
+    <a href="tel:+36300000000">+36 30 000 0000</a>
+    <button type="button" class="cta-btn btn">Takarítást rendelek</button>
+  </nav>
 </header>
 
-<!-- ===================== HERO ===================== -->
-<section class="x-hero a-hero">
-  <div class="x-wrap a-grid">
-    <div class="a-copy">
-      <h1 class="x-title"><span>Kitakarítunk</span> <span>az otthonában</span></h1>
-      <p class="x-sub">Megbízható otthon- és irodatakarítás Budapesten</p>
-      <div class="x-actions">
-        <a href="#kapcsolat" class="x-btn x-btn--big">Ajánlatot kérek</a>
-        <a href="#arak" class="x-link">Árak megtekintése</a>
+<main id="tartalom">
+
+<section class="hero">
+  <div class="wrap hero-grid">
+    <div class="hero-copy">
+      <h1><span>Kitakarítunk</span> <span>az otthonában</span></h1>
+      <p class="hero-sub">Megbízható otthon- és irodatakarítás Budapesten</p>
+      <div class="actions">
+        <a href="#kapcsolat" class="btn btn--big">Ajánlatot kérek</a>
+        <a href="#arak" class="link">Árak megtekintése</a>
       </div>
-      <p class="x-rating"><span aria-hidden="true">★★★★★</span> 4,92 / 5, 1015 vélemény alapján</p>
+      <p class="hero-rating"><span aria-hidden="true">★★★★★</span> 4,92 / 5, 1015 vélemény alapján</p>
     </div>
-    <div class="a-stage">
-      <div class="a-photo"><img src="images/hero-cleaners.jpg" width="1200" height="800" alt="Takarító gumikesztyűben, sárga szivaccsal ablakot tisztít" fetchpriority="high"></div>
-      <div class="a-mess" aria-hidden="true"><span class="a-fly a-fly--1"><span class="a-chip">por</span></span><span class="a-fly a-fly--2"><span class="a-chip">vízkő</span></span><span class="a-fly a-fly--3"><span class="a-chip">zsírfolt</span></span><span class="a-fly a-fly--4"><span class="a-chip">morzsa</span></span><span class="a-fly a-fly--5"><span class="a-chip">pormacska</span></span></div>
+    <div class="stage">
+      <div class="stage-photo">
+        <picture>
+          <source media="(min-width: 600px) and (max-width: 899px)" srcset="images/opt/hero-wide.webp" width="1200" height="800">
+          <img src="images/opt/hero-tall.webp" width="640" height="800" alt="Takarító gumikesztyűben, sárga szivaccsal ablakot tisztít" fetchpriority="high">
+        </picture>
+      </div>
+      <div class="mess" aria-hidden="true"><span class="fly fly--1"><span class="chip">por</span></span><span class="fly fly--2"><span class="chip">vízkő</span></span><span class="fly fly--3"><span class="chip">zsírfolt</span></span><span class="fly fly--4"><span class="chip">morzsa</span></span><span class="fly fly--5"><span class="chip">pormacska</span></span></div>
     </div>
   </div>
 </section>
 
-<!-- ===================== TRUST FEATURES ===================== -->
-<section class="trust-features" id="miert-mi">
-  <div class="container">
-    <div class="features-grid">
-      <article class="feature-card" data-reveal="rise">
-        <div class="feature-img"><img src="images/feature-vetted.jpg" alt="Kézfogás egy interjú után" loading="lazy"></div>
+<section class="section features" id="miert-mi">
+  <div class="wrap">
+    <h2 class="sr-only">Miért bízhat bennünk</h2>
+    <div class="feature-grid">
+      <article class="feature" data-pop>
+        <img src="images/opt/feature-vetted.webp" width="640" height="480" alt="Kézfogás egy interjú után" loading="lazy" decoding="async">
         <h3>Alaposan ellenőrzött szakemberek</h3>
         <p>Minden jelentkező személyes interjún és képzésen vesz részt, mielőtt önállóan takarítást vállalhatna nálunk.</p>
-        <details class="more">
-          <summary class="more-link">Bővebben <span class="arrow" aria-hidden="true">→</span></summary>
-          <p>Az interjút gyakorlati próba követi, ahol a felületek kezelését és a munka sorrendjét is átbeszéljük.</p>
-        </details>
+        <details class="more"><summary>Bővebben <i data-lucide="chevron-down" class="icon icon--sm" aria-hidden="true"></i></summary><p>Az interjút gyakorlati próba követi, ahol a felületek kezelését és a munka sorrendjét is átbeszéljük.</p></details>
       </article>
-      <article class="feature-card" data-reveal="rise">
-        <div class="feature-img"><img src="images/feature-products.jpg" alt="Környezetbarát tisztítószer" loading="lazy"></div>
+      <article class="feature" data-pop>
+        <img src="images/opt/feature-products.webp" width="640" height="480" alt="Környezetbarát tisztítószer" loading="lazy" decoding="async">
         <h3>Minőségi környezetbarát vegyszer</h3>
-        <p>Kizárólag prémium, kímélő és kellemes illatú, tisztítószereket használunk minden munkánál.</p>
-        <details class="more">
-          <summary class="more-link">Bővebben <span class="arrow" aria-hidden="true">→</span></summary>
-          <p>A szert mindig a felülethez választjuk. Ha allergiája vagy kisgyermeke, háziállata van, jelezze előre.</p>
-        </details>
+        <p>Kizárólag prémium, kímélő és kellemes illatú tisztítószereket használunk minden munkánál.</p>
+        <details class="more"><summary>Bővebben <i data-lucide="chevron-down" class="icon icon--sm" aria-hidden="true"></i></summary><p>A szert mindig a felülethez választjuk. Ha allergiája vagy kisgyermeke, háziállata van, jelezze előre.</p></details>
       </article>
-      <article class="feature-card" data-reveal="rise">
-        <div class="feature-img"><img src="images/feature-quality.jpg" alt="Minőségellenőrzés szimbóluma" loading="lazy"></div>
+      <article class="feature" data-pop>
+        <img src="images/opt/feature-quality.webp" width="640" height="480" alt="Minőségellenőrzés szimbóluma" loading="lazy" decoding="async">
         <h3>Minőségellenőrzés</h3>
         <p>Minden takarítás után visszajelzést kérünk, 1-5-ig értékelheti a munkát. Ha valami nem tökéletes, jelezze, és egyeztetünk a javításról.</p>
-        <details class="more">
-          <summary class="more-link">Bővebben <span class="arrow" aria-hidden="true">→</span></summary>
-          <p>Az értékelés mellé rövid megjegyzést is írhat, így a következő alkalommal arra külön figyelünk.</p>
-        </details>
+        <details class="more"><summary>Bővebben <i data-lucide="chevron-down" class="icon icon--sm" aria-hidden="true"></i></summary><p>Az értékelés mellé rövid megjegyzést is írhat, így a következő alkalommal arra külön figyelünk.</p></details>
       </article>
-      <article class="feature-card" data-reveal="rise">
-        <div class="feature-img"><img src="images/feature-247.jpg" alt="Óra, ami az időpont-egyeztetést jelképezi" loading="lazy"></div>
+      <article class="feature" data-pop>
+        <img src="images/opt/feature-247.webp" width="640" height="480" alt="Óra, ami az időpont-egyeztetést jelképezi" loading="lazy" decoding="async">
         <h3>Rugalmas időpontok</h3>
         <p>Egyeztessen velünk olyan időpontot, amely illeszkedik a napirendjéhez.</p>
-        <details class="more">
-          <summary class="more-link">Bővebben <span class="arrow" aria-hidden="true">→</span></summary>
-          <p>Írja meg, mely napok és napszakok felelnek meg Önnek, és visszajelzünk a lehetőségekről.</p>
-        </details>
+        <details class="more"><summary>Bővebben <i data-lucide="chevron-down" class="icon icon--sm" aria-hidden="true"></i></summary><p>Írja meg, mely napok és napszakok felelnek meg Önnek, és visszajelzünk a lehetőségekről.</p></details>
       </article>
     </div>
   </div>
 </section>
 
-<!-- ===================== SZOLGÁLTATÁS TÍPUSOK ===================== -->
-<section class="service-types" id="szolgaltatasaink">
-  <div class="container">
-    <h2 data-reveal="curtain">Takarítási szolgáltatásaink típusai</h2>
-    <div class="service-grid">
-      <div class="service-item" data-reveal="rise">
-        <h3>Alap takarítás</h3>
-        <p>Rendszeres, gyors felfrissítés a lakás vagy iroda legfontosabb pontjain — a mindennapi tisztaság fenntartására.</p>
-      </div>
-      <div class="service-item" data-reveal="rise">
-        <h3>Fenntartó takarítás</h3>
-        <p>Heti vagy kétheti rendszerességű takarítás, amely megőrzi otthona rendjét folyamatosan.</p>
-      </div>
-      <div class="service-item" data-reveal="rise">
-        <h3>Nagytakarítás</h3>
-        <p>Alapos, mélyreható takarítás minden zugra kiterjedően — évszakváltáskor vagy különleges alkalmak előtt ajánlott.</p>
-      </div>
-      <div class="service-item" data-reveal="rise">
-        <h3>Felújítás utáni takarítás</h3>
-        <p>Por- és törmelékmentesítés festés vagy építkezés után, hogy azonnal birtokba vehesse megújult otthonát.</p>
-      </div>
-      <div class="service-item" data-reveal="rise">
-        <h3>Ablaktisztítás</h3>
-        <p>Csíkmentes, ragyogó ablakok belülről és kívülről, magasban lévő nyílászárókhoz is.</p>
-      </div>
-      <div class="service-item" data-reveal="rise">
-        <h3>Előfizetéses rendszeres takarítás</h3>
-        <p>Fix időpontban érkező, kedvezményes áron elérhető havi vagy heti takarítási csomag.</p>
-      </div>
-      <div class="service-item" data-reveal="rise">
-        <h3>Kiegészítő szolgáltatások</h3>
-        <p>Vasalás, hűtő- és konyhagép-tisztítás, mosogatás — apró extrák, amik igazán sokat számítanak.</p>
-      </div>
-      <div class="service-item" data-reveal="rise">
-        <h3>Otthoni vegytisztítás</h3>
-        <p>Kárpitozott bútorok, matracok és szőnyegek mélytisztítása szakértő géppel és vegyszerekkel.</p>
-      </div>
+<section class="section section--ink" id="szolgaltatasaink">
+  <div class="wrap">
+    <h2 data-dust>Takarítási szolgáltatásaink típusai</h2>
+    <ul class="service-list">
+      <li data-pop><h3>Alap takarítás</h3><p>Rendszeres, gyors felfrissítés a lakás vagy iroda legfontosabb pontjain — a mindennapi tisztaság fenntartására.</p></li>
+      <li data-pop><h3>Fenntartó takarítás</h3><p>Heti vagy kétheti rendszerességű takarítás, amely megőrzi otthona rendjét folyamatosan.</p></li>
+      <li data-pop><h3>Nagytakarítás</h3><p>Alapos, mélyreható takarítás minden zugra kiterjedően — évszakváltáskor vagy különleges alkalmak előtt ajánlott.</p></li>
+      <li data-pop><h3>Felújítás utáni takarítás</h3><p>Por- és törmelékmentesítés festés vagy építkezés után, hogy azonnal birtokba vehesse megújult otthonát.</p></li>
+      <li data-pop><h3>Ablaktisztítás</h3><p>Csíkmentes, ragyogó ablakok belülről és kívülről, magasban lévő nyílászárókhoz is.</p></li>
+      <li data-pop><h3>Előfizetéses rendszeres takarítás</h3><p>Fix időpontban érkező, kedvezményes áron elérhető havi vagy heti takarítási csomag.</p></li>
+      <li data-pop><h3>Kiegészítő szolgáltatások</h3><p>Vasalás, hűtő- és konyhagép-tisztítás, mosogatás — apró extrák, amik igazán sokat számítanak.</p></li>
+      <li data-pop><h3>Otthoni vegytisztítás</h3><p>Kárpitozott bútorok, matracok és szőnyegek mélytisztítása szakértő géppel és vegyszerekkel.</p></li>
+    </ul>
+  </div>
+</section>
+
+<section class="section" id="hogyan-takaritunk">
+  <div class="wrap">
+    <h2 data-dust>Hogyan takarítunk?</h2>
+    <p class="lead">Válasszon helyiséget, és nézze meg pontosan, mire figyelünk takarítás közben.</p>
+    <div class="segments" role="group" aria-label="Helyiség kiválasztása"><button type="button" class="seg room-tab" data-room="konyha" aria-pressed="true">Konyha</button><button type="button" class="seg room-tab" data-room="szobak" aria-pressed="false">Szobák</button><button type="button" class="seg room-tab" data-room="furdoszoba" aria-pressed="false">Fürdőszoba</button><button type="button" class="seg room-tab" data-room="bejarat" aria-pressed="false">Bejárat / Előszoba</button></div>
+    <div class="room" data-pop>
+      <img src="images/opt/room-kitchen-720.webp" srcset="images/opt/room-kitchen-720.webp 720w, images/opt/room-kitchen-1200.webp 1200w" sizes="(max-width: 1100px) 94vw, 1100px" width="1200" height="675" alt="Konyha takarítás közben" id="roomImage" loading="lazy" decoding="async">
+      <div class="hotspots" id="roomHotspots"></div>
     </div>
   </div>
 </section>
 
-<!-- ===================== HOGYAN TAKARÍTUNK ===================== -->
-<section class="process" id="hogyan-takaritunk">
-  <div class="container">
-    <h2 data-reveal="curtain">Hogyan takarítunk?</h2>
-    <p class="section-subtitle" data-reveal="up" data-delay="100">Válasszon helyiséget, és nézze meg pontosan, mire figyelünk takarítás közben.</p>
-
-    <div class="room-tabs" role="tablist" aria-label="Helyiség kiválasztása" data-reveal="up" data-delay="150">
-      <button type="button" class="room-tab active" data-room="konyha" role="tab" aria-selected="true">Konyha</button>
-      <button type="button" class="room-tab" data-room="szobak" role="tab" aria-selected="false">Szobák</button>
-      <button type="button" class="room-tab" data-room="furdoszoba" role="tab" aria-selected="false">Fürdőszoba</button>
-      <button type="button" class="room-tab" data-room="bejarat" role="tab" aria-selected="false">Bejárat / Előszoba</button>
+<section class="section section--yellow" id="arak">
+  <div class="wrap">
+    <h2 data-dust>Átlátható és egyértelmű árak</h2>
+    <p class="lead">Lakás- és fenntartó takarítás díja a szobák száma szerint</p>
+    <div class="segments billing" role="group" aria-label="Fizetési mód">
+      <button type="button" class="seg bill" data-billing="subscription" aria-pressed="false">Előfizetéssel</button>
+      <button type="button" class="seg bill" data-billing="onetime" aria-pressed="true">Egyszeri takarítás</button>
     </div>
-
-    <div class="room-photo-wrap" data-reveal="rise">
-      <div class="room-photo">
-        <img id="roomImage" src="images/room-kitchen.jpg" alt="Konyha takarítás közben">
-        <div class="hotspots" id="roomHotspots"></div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- ===================== PRICING ===================== -->
-<section class="pricing" id="arak">
-  <div class="container">
-    <h2 data-reveal="curtain">Átlátható és egyértelmű árak</h2>
-    <p class="section-subtitle pricing-subtitle">Lakás- és fenntartó takarítás díja a szobák száma szerint</p>
-
-    <div class="toggle-pill pricing-toggle" role="tablist" aria-label="Fizetési mód" data-reveal="up" data-delay="100">
-      <button type="button" class="pill-btn" data-billing="subscription">Előfizetéssel</button>
-      <button type="button" class="pill-btn active" data-billing="onetime">Egyszeri takarítás</button>
-    </div>
-
-    <div class="price-cards">
-      <article class="price-card" data-reveal="rise">
+    <div class="price-grid">
+      <article class="price-card" data-pop>
         <h3>1 szobás</h3>
         <p class="price" data-onetime="15 000 Ft" data-subscription="12 500 Ft">15 000 Ft</p>
         <p class="duration">~2 óra</p>
-        <button type="button" class="cta-btn cta-outline">Rendelem</button>
+        <button type="button" class="cta-btn btn">Rendelem</button>
       </article>
-      <article class="price-card" data-reveal="rise">
+      <article class="price-card" data-pop>
         <h3>2 szobás</h3>
         <p class="price" data-onetime="20 000 Ft" data-subscription="17 000 Ft">20 000 Ft</p>
         <p class="duration">~3 óra</p>
-        <button type="button" class="cta-btn cta-outline">Rendelem</button>
+        <button type="button" class="cta-btn btn">Rendelem</button>
       </article>
-      <article class="price-card" data-reveal="rise">
+      <article class="price-card" data-pop>
         <h3>3 szobás</h3>
         <p class="price" data-onetime="26 000 Ft" data-subscription="22 000 Ft">26 000 Ft</p>
         <p class="duration">~5 óra</p>
-        <button type="button" class="cta-btn cta-outline">Rendelem</button>
+        <button type="button" class="cta-btn btn">Rendelem</button>
       </article>
-      <article class="price-card" data-reveal="rise">
+      <article class="price-card" data-pop>
         <h3>4 szobás</h3>
         <p class="price" data-onetime="32 000 Ft" data-subscription="27 500 Ft">32 000 Ft</p>
         <p class="duration">~6 óra</p>
-        <button type="button" class="cta-btn cta-outline">Rendelem</button>
+        <button type="button" class="cta-btn btn">Rendelem</button>
       </article>
     </div>
-
-    <details class="more discount">
-      <summary class="more-link">Hogyan kapok kedvezményt? <span class="arrow" aria-hidden="true">→</span></summary>
-      <p>Válassza az előfizetéses (rendszeres) takarítást: alkalmanként alacsonyabb díjat fizet, mint egyszeri megrendelésnél. A kedvezményes árakat az „Előfizetéssel” gombbal tekintheti meg.</p>
-    </details>
+    <details class="more discount"><summary>Hogyan kapok kedvezményt? <i data-lucide="chevron-down" class="icon icon--sm" aria-hidden="true"></i></summary><p>Válassza az előfizetéses (rendszeres) takarítást: alkalmanként alacsonyabb díjat fizet, mint egyszeri megrendelésnél. A kedvezményes árakat az „Előfizetéssel” gombbal tekintheti meg.</p></details>
   </div>
 </section>
 
-<!-- ===================== QUALITY CONTROL ===================== -->
-<section class="quality" id="minoseg">
-  <div class="hero-inner">
-    <div class="hero-image" data-reveal="image">
-      <img src="images/quality-guarantee.jpg" alt="Ragyogóan tiszta, rendbe tett nappali egy budapesti otthonban">
-    </div>
-    <div class="hero-text-wrap">
-      <div class="hero-text">
-        <h2 data-reveal="curtain">Figyelünk a minőségre</h2>
-        <p data-reveal="up" data-delay="100">Minden takarítás után visszajelzést kérünk ügyfeleinktől, és 1-5 csillagig értékelhetik a munkát. Ha bármi nem felel meg az elvárásainak, jelezze, és közösen megkeressük a megoldást.</p>
-        <a href="#biztositas" class="icon-link" data-reveal="up" data-delay="180">
-          <span class="icon-link-circle" aria-hidden="true">→</span>
-          <span class="icon-link-label">Így dolgozunk</span>
-        </a>
-      </div>
+<section class="section tasks" id="kipipalva">
+  <div class="wrap tasks-grid">
+    <h2 data-dust>Amit elintézünk Ön helyett</h2>
+    <ul class="task-list">
+      <li class="task is-done"><span class="task-box" aria-hidden="true"><i data-lucide="check" class="icon " aria-hidden="true"></i></span><span class="task-text"><strong>Konyha</strong> <span>munkalap fertőtlenítése</span></span><span class="task-grime" aria-hidden="true">morzsa</span></li>
+      <li class="task is-done"><span class="task-box" aria-hidden="true"><i data-lucide="check" class="icon " aria-hidden="true"></i></span><span class="task-text"><strong>Fürdőszoba</strong> <span>vízkő eltávolítása</span></span><span class="task-grime" aria-hidden="true">vízkő</span></li>
+      <li class="task is-done"><span class="task-box" aria-hidden="true"><i data-lucide="check" class="icon " aria-hidden="true"></i></span><span class="task-text"><strong>Szobák</strong> <span>padló porszívózása, felmosása</span></span><span class="task-grime" aria-hidden="true">pormacska</span></li>
+      <li class="task is-done"><span class="task-box" aria-hidden="true"><i data-lucide="check" class="icon " aria-hidden="true"></i></span><span class="task-text"><strong>Előszoba</strong> <span>bejárati ajtó letörlése</span></span><span class="task-grime" aria-hidden="true">ujjlenyomat</span></li>
+    </ul>
+  </div>
+</section>
+
+<section class="section split" id="minoseg">
+  <div class="wrap split-grid">
+    <div class="split-photo" data-pop><img src="images/opt/quality-700.webp" srcset="images/opt/quality-700.webp 700w, images/opt/quality-1100.webp 1100w" sizes="(max-width: 899px) 94vw, 600px" width="1100" height="825" alt="Ragyogóan tiszta, rendbe tett nappali egy budapesti otthonban" loading="lazy" decoding="async"></div>
+    <div class="split-text">
+      <h2 data-dust>Figyelünk a minőségre</h2>
+      <p>Minden takarítás után visszajelzést kérünk ügyfeleinktől, és 1-5 csillagig értékelhetik a munkát. Ha bármi nem felel meg az elvárásainak, jelezze, és közösen megkeressük a megoldást.</p>
+      <a href="#biztositas" class="link">Így dolgozunk</a>
     </div>
   </div>
 </section>
 
-<!-- ===================== SAFETY ===================== -->
-<section class="safety">
-  <div class="container">
-    <h2 data-reveal="curtain">Hogyan gondoskodunk a biztonságról?</h2>
+<section class="section section--soft safety">
+  <div class="wrap narrow">
+    <h2 data-dust>Hogyan gondoskodunk a biztonságról?</h2>
     <p>Minden munkatársunkat személyes interjú és gyakorlati próbaidő előz meg, referenciáikat pedig leellenőrizzük, mielőtt önállóan dolgozhatnának. A kényes tárgyakat és a különleges kéréseket a munka előtt egyeztetjük Önnel.</p>
   </div>
 </section>
 
-<!-- ===================== PROTECTION / GUARANTEE ===================== -->
-<section class="protection" id="biztositas">
-  <div class="container protection-inner">
-    <div class="protection-text">
-      <h2 data-reveal="curtain">Gondos munka, egyértelmű egyeztetés</h2>
-      <p data-reveal="up" data-delay="100">Tudjuk, hogy az otthonába csak megbízható kezekben szeretné engedni az idegeneket. Ezért szerződött, ellenőrzött szakemberek végzik a munkát, előre egyeztetett feladatlista alapján.</p>
-      <ul class="checklist" data-reveal="up" data-delay="180">
-        <li>Előre egyeztetett feladatlista</li>
-        <li>Bármilyen problémát közvetlenül jelezhet nekünk</li>
-        <li>Megbízható, szerződött szakemberek végzik a munkát</li>
+<section class="section split split--flip" id="biztositas">
+  <div class="wrap split-grid">
+    <div class="split-photo" data-pop><img src="images/opt/protection-700.webp" srcset="images/opt/protection-700.webp 700w, images/opt/protection-1100.webp 1100w" sizes="(max-width: 899px) 94vw, 600px" width="1100" height="825" alt="Szerződés aláírása" loading="lazy" decoding="async"></div>
+    <div class="split-text">
+      <h2 data-dust>Gondos munka, egyértelmű egyeztetés</h2>
+      <p>Tudjuk, hogy az otthonába csak megbízható kezekben szeretné engedni az idegeneket. Ezért szerződött, ellenőrzött szakemberek végzik a munkát, előre egyeztetett feladatlista alapján.</p>
+      <ul class="points">
+        <li data-pop><i data-lucide="list-checks" class="icon " aria-hidden="true"></i>Előre egyeztetett feladatlista</li>
+        <li data-pop><i data-lucide="message-circle" class="icon " aria-hidden="true"></i>Bármilyen problémát közvetlenül jelezhet nekünk</li>
+        <li data-pop><i data-lucide="shield-check" class="icon " aria-hidden="true"></i>Megbízható, szerződött szakemberek végzik a munkát</li>
       </ul>
     </div>
-    <div class="protection-images">
-      <img src="images/protection-1.jpg" width="1200" height="801" alt="Szerződés aláírása" loading="lazy" data-reveal="image" data-delay="0">
+  </div>
+</section>
+
+<section class="section team" id="csapat">
+  <div class="wrap">
+    <h2 data-dust>Ismerje meg takarítóinkat</h2>
+    <p class="lead">Minden takarítónk alapos kiválasztáson és képzésen esett át. Kattintson egy fotóra, és ismerje meg közelebbről is őket.</p>
+    <div class="team-grid">
+      <button type="button" class="member" aria-expanded="false" data-pop>
+        <img src="images/opt/team-1-360.webp" srcset="images/opt/team-1-360.webp 360w, images/opt/team-1-560.webp 560w" sizes="(max-width: 640px) 90vw, (max-width: 1080px) 45vw, 320px" width="560" height="700" alt="" loading="lazy" decoding="async">
+        <span class="member-head"><span class="member-name">Farkas Ildikó</span><span class="member-rating">★★★★★ 4,9</span></span>
+        <span class="member-bio">Pedagógiai végzettséggel rendelkezik, korábban óvodapedagógusként dolgozott.</span>
+        <span class="member-toggle" aria-hidden="true"><i data-lucide="plus" class="icon " aria-hidden="true"></i></span>
+      </button>
+      <button type="button" class="member" aria-expanded="false" data-pop>
+        <img src="images/opt/team-2-360.webp" srcset="images/opt/team-2-360.webp 360w, images/opt/team-2-560.webp 560w" sizes="(max-width: 640px) 90vw, (max-width: 1080px) 45vw, 320px" width="560" height="700" alt="" loading="lazy" decoding="async">
+        <span class="member-head"><span class="member-name">Balogh Zsófia</span><span class="member-rating">★★★★★ 4,9</span></span>
+        <span class="member-bio">Nagyon pontos és aktív, szereti a gyerekeket, korábban ápolóként dolgozott.</span>
+        <span class="member-toggle" aria-hidden="true"><i data-lucide="plus" class="icon " aria-hidden="true"></i></span>
+      </button>
+      <button type="button" class="member" aria-expanded="false" data-pop>
+        <img src="images/opt/team-3-360.webp" srcset="images/opt/team-3-360.webp 360w, images/opt/team-3-560.webp 560w" sizes="(max-width: 640px) 90vw, (max-width: 1080px) 45vw, 320px" width="560" height="700" alt="" loading="lazy" decoding="async">
+        <span class="member-head"><span class="member-name">Németh Petra</span><span class="member-rating">★★★★★ 4,9</span></span>
+        <span class="member-bio">Nagyon szereti az állatokat, korábban adminisztratív területen dolgozott.</span>
+        <span class="member-toggle" aria-hidden="true"><i data-lucide="plus" class="icon " aria-hidden="true"></i></span>
+      </button>
+      <button type="button" class="member" aria-expanded="false" data-pop>
+        <img src="images/opt/team-4-360.webp" srcset="images/opt/team-4-360.webp 360w, images/opt/team-4-560.webp 560w" sizes="(max-width: 640px) 90vw, (max-width: 1080px) 45vw, 320px" width="560" height="700" alt="" loading="lazy" decoding="async">
+        <span class="member-head"><span class="member-name">Varga Csilla</span><span class="member-rating">★★★★★ 4,9</span></span>
+        <span class="member-bio">Nagyon szereti a gyerekeket, saját kisfia van, barátnője ajánlására csatlakozott hozzánk.</span>
+        <span class="member-toggle" aria-hidden="true"><i data-lucide="plus" class="icon " aria-hidden="true"></i></span>
+      </button>
+    </div>
+    <a href="mailto:info@example.com?subject=Jelentkez%C3%A9s%20takar%C3%ADt%C3%B3k%C3%A9nt" class="link">Csatlakoznék takarítóként</a>
+  </div>
+</section>
+
+<section class="stats section--ink">
+  <div class="wrap stat" data-dust>
+    <span class="counter" data-target="1234">1234</span>
+    <span class="stat-label">Ma teljesített megrendelés</span>
+  </div>
+</section>
+
+<section class="section section--soft" id="velemenyek">
+  <div class="wrap">
+    <h2 data-dust>Átlagos értékelésünk 4,92 az 5-ből</h2>
+    <p class="lead">Összesen 1015 vélemény budapesti lakástakarításról</p>
+    <div class="review-grid">
+      <figure class="review" data-pop>
+        <span class="stars" role="img" aria-label="5 csillag az 5-ből">★★★★★</span>
+        <blockquote><p>„A takarító pontosan érkezett, és minden apró részletre figyelt. Azóta rendszeresen rendelünk.”</p></blockquote>
+        <figcaption><img src="images/opt/avatar-1.webp" width="56" height="56" alt="" loading="lazy" decoding="async"><span><strong>Marina</strong><span>projektvezető</span></span></figcaption>
+      </figure>
+      <figure class="review" data-pop>
+        <span class="stars" role="img" aria-label="5 csillag az 5-ből">★★★★★</span>
+        <blockquote><p>„Nagyon rugalmasak voltak az időpontegyeztetésnél, és a lakás illata is fantasztikus lett.”</p></blockquote>
+        <figcaption><img src="images/opt/avatar-2.webp" width="56" height="56" alt="" loading="lazy" decoding="async"><span><strong>Gábor</strong><span>toborzási tanácsadó</span></span></figcaption>
+      </figure>
+      <figure class="review" data-pop>
+        <span class="stars" role="img" aria-label="5 csillag az 5-ből">★★★★★</span>
+        <blockquote><p>„Az irodánkat takarítják hetente, mindig hibátlan munkát végeznek, ajánlom mindenkinek.”</p></blockquote>
+        <figcaption><img src="images/opt/avatar-3.webp" width="56" height="56" alt="" loading="lazy" decoding="async"><span><strong>Jenő</strong><span>ügyvezető partner</span></span></figcaption>
+      </figure>
+      <figure class="review" data-pop>
+        <span class="stars" role="img" aria-label="5 csillag az 5-ből">★★★★★</span>
+        <blockquote><p>„Két gyerekkel nincs időm takarítani — ők pár óra alatt makulátlanná varázsolják a lakást.”</p></blockquote>
+        <figcaption><img src="images/opt/avatar-4.webp" width="56" height="56" alt="" loading="lazy" decoding="async"><span><strong>Zsuzsa</strong><span>anyuka</span></span></figcaption>
+      </figure>
+      <figure class="review" data-pop>
+        <span class="stars" role="img" aria-label="5 csillag az 5-ből">★★★★★</span>
+        <blockquote><p>„Felújítás után hívtuk őket, és szó szerint percek alatt eltűnt minden porszemcse.”</p></blockquote>
+        <figcaption><img src="images/opt/avatar-5.webp" width="56" height="56" alt="" loading="lazy" decoding="async"><span><strong>Balázs</strong><span>vállalkozó</span></span></figcaption>
+      </figure>
+      <figure class="review" data-pop>
+        <span class="stars" role="img" aria-label="5 csillag az 5-ből">★★★★★</span>
+        <blockquote><p>„Egyszerű volt az időpont-egyeztetés, minden gördülékenyen ment.”</p></blockquote>
+        <figcaption><img src="images/opt/avatar-6.webp" width="56" height="56" alt="" loading="lazy" decoding="async"><span><strong>Andrea</strong><span>HR vezető</span></span></figcaption>
+      </figure>
     </div>
   </div>
 </section>
 
-<!-- ===================== TEAM ===================== -->
-<section class="team" id="csapat">
-  <div class="container team-inner">
-    <div class="team-text">
-      <h2 data-reveal="curtain">Ismerje meg takarítóinkat</h2>
-      <p data-reveal="up" data-delay="100">Minden takarítónk alapos kiválasztáson és képzésen esett át. Kattintson egy fotóra, és ismerje meg közelebbről is őket.</p>
-      <a href="mailto:info@example.com?subject=Jelentkez%C3%A9s%20takar%C3%ADt%C3%B3k%C3%A9nt" class="icon-link" data-reveal="up" data-delay="180">
-        <span class="icon-link-circle" aria-hidden="true">→</span>
-        <span class="icon-link-label">Csatlakoznék takarítóként</span>
-      </a>
-    </div>
-    <div class="team-grid-wrap" data-reveal="rise">
-      <div class="team-grid">
-        <button type="button" class="team-tile" aria-expanded="false">
-          <img src="images/team-1.jpg" alt="Farkas Ildikó" loading="lazy">
-          <span class="team-tile-purple" aria-hidden="true"></span>
-          <span class="team-tile-content">
-            <span class="team-tile-name">Farkas Ildikó</span>
-            <span class="stars small">★★★★★ 4,9</span>
-            <span class="team-tile-bio">Pedagógiai végzettséggel rendelkezik, korábban óvodapedagógusként dolgozott.</span>
-          </span>
-          <span class="team-tile-toggle" aria-hidden="true">+</span>
-        </button>
-        <button type="button" class="team-tile" aria-expanded="false">
-          <img src="images/team-2.jpg" alt="Balogh Zsófia" loading="lazy">
-          <span class="team-tile-purple" aria-hidden="true"></span>
-          <span class="team-tile-content">
-            <span class="team-tile-name">Balogh Zsófia</span>
-            <span class="stars small">★★★★★ 4,9</span>
-            <span class="team-tile-bio">Nagyon pontos és aktív, szereti a gyerekeket, korábban ápolóként dolgozott.</span>
-          </span>
-          <span class="team-tile-toggle" aria-hidden="true">+</span>
-        </button>
-        <button type="button" class="team-tile" aria-expanded="false">
-          <img src="images/team-3.jpg" alt="Németh Petra" loading="lazy">
-          <span class="team-tile-purple" aria-hidden="true"></span>
-          <span class="team-tile-content">
-            <span class="team-tile-name">Németh Petra</span>
-            <span class="stars small">★★★★★ 4,9</span>
-            <span class="team-tile-bio">Nagyon szereti az állatokat, korábban adminisztratív területen dolgozott.</span>
-          </span>
-          <span class="team-tile-toggle" aria-hidden="true">+</span>
-        </button>
-        <button type="button" class="team-tile" aria-expanded="false">
-          <img src="images/team-4.jpg" alt="Varga Csilla" loading="lazy">
-          <span class="team-tile-purple" aria-hidden="true"></span>
-          <span class="team-tile-content">
-            <span class="team-tile-name">Varga Csilla</span>
-            <span class="stars small">★★★★★ 4,9</span>
-            <span class="team-tile-bio">Nagyon szereti a gyerekeket, saját kisfia van, barátnője ajánlására csatlakozott hozzánk.</span>
-          </span>
-          <span class="team-tile-toggle" aria-hidden="true">+</span>
-        </button>
+<section class="section" id="gyik">
+  <div class="wrap narrow">
+    <h2 data-dust>Gyakori kérdések és válaszok</h2>
+    <div class="segments" role="group" aria-label="GYIK kategóriák"><button type="button" class="seg faq-tab" data-faq-category="cleaning" aria-pressed="true">Takarítás</button><button type="button" class="seg faq-tab" data-faq-category="payment" aria-pressed="false">Előfizetés és fizetés</button><button type="button" class="seg faq-tab" data-faq-category="guarantee" aria-pressed="false">Minőség és biztonság</button><button type="button" class="seg faq-tab" data-faq-category="team" aria-pressed="false">Szakemberek</button></div>
+    <div class="faq-list">
+      <div class="qa" data-faq-category="cleaning">
+        <h3><button type="button" class="qa-q" id="q1" aria-expanded="false" aria-controls="a1">Rendelhető külön ablaktisztítás?<i data-lucide="plus" class="icon " aria-hidden="true"></i></button></h3>
+        <div class="qa-a" id="a1" role="region" aria-labelledby="q1" inert><div><p>Igen, az ablaktisztítás önálló szolgáltatásként is megrendelhető, külön díj ellenében.</p></div></div>
       </div>
-    </div>
-  </div>
-</section>
-
-<!-- ===================== STATS STRIP ===================== -->
-<section class="stats-strip">
-  <div class="container stats-inner">
-    <div class="stat-counter" data-reveal="up">
-      <span class="counter" data-target="1234">0</span>
-      <span class="stat-label">Ma teljesített megrendelés</span>
-    </div>
-  </div>
-</section>
-
-<!-- ===================== REVIEWS ===================== -->
-<section class="reviews" id="velemenyek">
-  <div class="container">
-    <h2 data-reveal="curtain">Átlagos értékelésünk 4,92 az 5-ből</h2>
-    <p class="section-subtitle" data-reveal="up" data-delay="100">Összesen 1015 vélemény budapesti lakástakarításról</p>
-
-    <div class="reviews-grid">
-      <article class="review-card" data-reveal="rise">
-        <div class="review-head">
-          <img src="images/testimonial-1.jpg" alt="Marina" loading="lazy">
-          <div><strong>Marina</strong><span>projektvezető</span></div>
-        </div>
-        <span class="stars small">★★★★★</span>
-        <p>„A takarító pontosan érkezett, és minden apró részletre figyelt. Azóta rendszeresen rendelünk.”</p>
-      </article>
-      <article class="review-card" data-reveal="rise">
-        <div class="review-head">
-          <img src="images/testimonial-2.jpg" alt="Gábor" loading="lazy">
-          <div><strong>Gábor</strong><span>toborzási tanácsadó</span></div>
-        </div>
-        <span class="stars small">★★★★★</span>
-        <p>„Nagyon rugalmasak voltak az időpontegyeztetésnél, és a lakás illata is fantasztikus lett.”</p>
-      </article>
-      <article class="review-card" data-reveal="rise">
-        <div class="review-head">
-          <img src="images/testimonial-3.jpg" alt="Jenő" loading="lazy">
-          <div><strong>Jenő</strong><span>ügyvezető partner</span></div>
-        </div>
-        <span class="stars small">★★★★★</span>
-        <p>„Az irodánkat takarítják hetente, mindig hibátlan munkát végeznek, ajánlom mindenkinek.”</p>
-      </article>
-      <article class="review-card" data-reveal="rise">
-        <div class="review-head">
-          <img src="images/testimonial-4.jpg" alt="Zsuzsa" loading="lazy">
-          <div><strong>Zsuzsa</strong><span>anyuka</span></div>
-        </div>
-        <span class="stars small">★★★★★</span>
-        <p>„Két gyerekkel nincs időm takarítani — ők pár óra alatt makulátlanná varázsolják a lakást.”</p>
-      </article>
-      <article class="review-card" data-reveal="rise">
-        <div class="review-head">
-          <img src="images/testimonial-5.jpg" alt="Balázs" loading="lazy">
-          <div><strong>Balázs</strong><span>vállalkozó</span></div>
-        </div>
-        <span class="stars small">★★★★★</span>
-        <p>„Felújítás után hívtuk őket, és szó szerint percek alatt eltűnt minden porszemcse.”</p>
-      </article>
-      <article class="review-card" data-reveal="rise">
-        <div class="review-head">
-          <img src="images/testimonial-6.jpg" alt="Andrea" loading="lazy">
-          <div><strong>Andrea</strong><span>HR vezető</span></div>
-        </div>
-        <span class="stars small">★★★★★</span>
-        <p>„Egyszerű volt az időpont-egyeztetés, minden gördülékenyen ment.”</p>
-      </article>
-    </div>
-  </div>
-</section>
-
-<!-- ===================== FAQ ===================== -->
-<section class="faq" id="gyik">
-  <div class="container">
-    <h2 data-reveal="curtain">Gyakori kérdések és válaszok</h2>
-    <div class="faq-tabs" role="tablist" aria-label="GYIK kategóriák">
-      <button type="button" class="faq-tab active" role="tab" aria-selected="true" data-faq-category="cleaning">Takarítás</button>
-      <button type="button" class="faq-tab" role="tab" aria-selected="false" data-faq-category="payment">Előfizetés és fizetés</button>
-      <button type="button" class="faq-tab" role="tab" aria-selected="false" data-faq-category="guarantee">Minőség és biztonság</button>
-      <button type="button" class="faq-tab" role="tab" aria-selected="false" data-faq-category="team">Szakemberek</button>
-    </div>
-    <div class="accordion">
-      <div class="accordion-item" data-faq-category="cleaning" data-reveal="rise">
-        <button class="accordion-trigger" aria-expanded="false">Rendelhető külön ablaktisztítás? <span class="accordion-icon">+</span></button>
-        <div class="accordion-panel"><p>Igen, az ablaktisztítás önálló szolgáltatásként is megrendelhető, külön díj ellenében.</p></div>
+      <div class="qa" data-faq-category="cleaning">
+        <h3><button type="button" class="qa-q" id="q2" aria-expanded="false" aria-controls="a2">Mit NEM vállal egy takarító önállóan?<i data-lucide="plus" class="icon " aria-hidden="true"></i></button></h3>
+        <div class="qa-a" id="a2" role="region" aria-labelledby="q2" inert><div><p>Egy takarító önállóan nem vállal nehéz bútormozgatást, magas állványzatot igénylő munkát, sem szakipari (pl. villanyszerelési) tevékenységet.</p></div></div>
       </div>
-      <div class="accordion-item" data-faq-category="cleaning" data-reveal="rise">
-        <button class="accordion-trigger" aria-expanded="false">Mit NEM vállal egy takarító önállóan? <span class="accordion-icon">+</span></button>
-        <div class="accordion-panel"><p>Egy takarító önállóan nem vállal nehéz bútormozgatást, magas állványzatot igénylő munkát, sem szakipari (pl. villanyszerelési) tevékenységet.</p></div>
+      <div class="qa" data-faq-category="payment" hidden>
+        <h3><button type="button" class="qa-q" id="q3" aria-expanded="false" aria-controls="a3">Mi az előfizetéses takarítás és hogyan működik?<i data-lucide="plus" class="icon " aria-hidden="true"></i></button></h3>
+        <div class="qa-a" id="a3" role="region" aria-labelledby="q3" inert><div><p>Az előfizetéses takarítás rendszeres, előre ütemezett takarítást jelent (pl. heti vagy kétheti gyakorisággal), kedvezményes áron az egyszeri takarításhoz képest.</p></div></div>
       </div>
-      <div class="accordion-item" data-faq-category="payment" data-reveal="rise">
-        <button class="accordion-trigger" aria-expanded="false">Mi az előfizetéses takarítás és hogyan működik? <span class="accordion-icon">+</span></button>
-        <div class="accordion-panel"><p>Az előfizetéses takarítás rendszeres, előre ütemezett takarítást jelent (pl. heti vagy kétheti gyakorisággal), kedvezményes áron az egyszeri takarításhoz képest.</p></div>
+      <div class="qa" data-faq-category="team" hidden>
+        <h3><button type="button" class="qa-q" id="q4" aria-expanded="false" aria-controls="a4">Hogyan válogatjuk a takarítókat?<i data-lucide="plus" class="icon " aria-hidden="true"></i></button></h3>
+        <div class="qa-a" id="a4" role="region" aria-labelledby="q4" inert><div><p>Minden jelentkező személyes interjún és gyakorlati képzésen vesz részt, referenciáit ellenőrizzük, és csak ezután dolgozhat önállóan ügyfeleinknél.</p></div></div>
       </div>
-      <div class="accordion-item" data-faq-category="team" data-reveal="rise">
-        <button class="accordion-trigger" aria-expanded="false">Hogyan válogatjuk a takarítókat? <span class="accordion-icon">+</span></button>
-        <div class="accordion-panel"><p>Minden jelentkező személyes interjún és gyakorlati képzésen vesz részt, referenciáit ellenőrizzük, és csak ezután dolgozhat önállóan ügyfeleinknél.</p></div>
+      <div class="qa" data-faq-category="guarantee" hidden>
+        <h3><button type="button" class="qa-q" id="q5" aria-expanded="false" aria-controls="a5">Mi van, ha nem vagyok elégedett a takarítással?<i data-lucide="plus" class="icon " aria-hidden="true"></i></button></h3>
+        <div class="qa-a" id="a5" role="region" aria-labelledby="q5" inert><div><p>Jelezze felénk minél hamarabb, és egyeztetünk Önnel a javítás módjáról.</p></div></div>
       </div>
-      <div class="accordion-item" data-faq-category="guarantee" data-reveal="rise">
-        <button class="accordion-trigger" aria-expanded="false">Mi van, ha nem vagyok elégedett a takarítással? <span class="accordion-icon">+</span></button>
-        <div class="accordion-panel"><p>Jelezze felénk minél hamarabb, és egyeztetünk Önnel a javítás módjáról.</p></div>
+      <div class="qa" data-faq-category="guarantee" hidden>
+        <h3><button type="button" class="qa-q" id="q6" aria-expanded="false" aria-controls="a6">Mi van, ha valami eltűnik vagy megsérül?<i data-lucide="plus" class="icon " aria-hidden="true"></i></button></h3>
+        <div class="qa-a" id="a6" role="region" aria-labelledby="q6" inert><div><p>Kérjük, azonnal jelezze nekünk. Kivizsgáljuk az esetet, és egyeztetünk Önnel a megoldásról.</p></div></div>
       </div>
-      <div class="accordion-item" data-faq-category="guarantee" data-reveal="rise">
-        <button class="accordion-trigger" aria-expanded="false">Mi van, ha valami eltűnik vagy megsérül? <span class="accordion-icon">+</span></button>
-        <div class="accordion-panel"><p>Kérjük, azonnal jelezze nekünk. Kivizsgáljuk az esetet, és egyeztetünk Önnel a megoldásról.</p></div>
+      <div class="qa" data-faq-category="payment" hidden>
+        <h3><button type="button" class="qa-q" id="q7" aria-expanded="false" aria-controls="a7">Hogyan történik a fizetés?<i data-lucide="plus" class="icon " aria-hidden="true"></i></button></h3>
+        <div class="qa-a" id="a7" role="region" aria-labelledby="q7" inert><div><p>A fizetés a takarítás végén, az elvégzett munka ellenőrzése után történik, készpénzzel vagy bankkártyával.</p></div></div>
       </div>
-      <div class="accordion-item" data-faq-category="payment" data-reveal="rise">
-        <button class="accordion-trigger" aria-expanded="false">Hogyan történik a fizetés? <span class="accordion-icon">+</span></button>
-        <div class="accordion-panel"><p>A fizetés a takarítás végén, az elvégzett munka ellenőrzése után történik, készpénzzel vagy bankkártyával.</p></div>
+      <div class="qa" data-faq-category="cleaning">
+        <h3><button type="button" class="qa-q" id="q8" aria-expanded="false" aria-controls="a8">Lemossák a mennyezetet is?<i data-lucide="plus" class="icon " aria-hidden="true"></i></button></h3>
+        <div class="qa-a" id="a8" role="region" aria-labelledby="q8" inert><div><p>Az alap takarítás nem tartalmazza a mennyezet lemosását, ez a nagytakarítás és felújítás utáni takarítás része lehet.</p></div></div>
       </div>
-      <div class="accordion-item" data-faq-category="cleaning" data-reveal="rise">
-        <button class="accordion-trigger" aria-expanded="false">Lemossák a mennyezetet is? <span class="accordion-icon">+</span></button>
-        <div class="accordion-panel"><p>Az alap takarítás nem tartalmazza a mennyezet lemosását, ez a nagytakarítás és felújítás utáni takarítás része lehet.</p></div>
+      <div class="qa" data-faq-category="cleaning">
+        <h3><button type="button" class="qa-q" id="q9" aria-expanded="false" aria-controls="a9">Miért nem része az alap takarításnak az ablak, erkély, hűtő belseje, mikró belseje?<i data-lucide="plus" class="icon " aria-hidden="true"></i></button></h3>
+        <div class="qa-a" id="a9" role="region" aria-labelledby="q9" inert><div><p>Ezek a feladatok jelentősen több időt és speciális eszközöket igényelnek, ezért külön, kiegészítő szolgáltatásként rendelhetők meg.</p></div></div>
       </div>
-      <div class="accordion-item" data-faq-category="cleaning" data-reveal="rise">
-        <button class="accordion-trigger" aria-expanded="false">Miért nem része az alap takarításnak az ablak, erkély, hűtő belseje, mikró belseje? <span class="accordion-icon">+</span></button>
-        <div class="accordion-panel"><p>Ezek a feladatok jelentősen több időt és speciális eszközöket igényelnek, ezért külön, kiegészítő szolgáltatásként rendelhetők meg.</p></div>
+      <div class="qa" data-faq-category="cleaning">
+        <h3><button type="button" class="qa-q" id="q10" aria-expanded="false" aria-controls="a10">Vállalnak bútor-vegytisztítást?<i data-lucide="plus" class="icon " aria-hidden="true"></i></button></h3>
+        <div class="qa-a" id="a10" role="region" aria-labelledby="q10" inert><div><p>Igen, kárpitozott bútorok és szőnyegek vegytisztítását is vállaljuk, külön időpont-egyeztetés alapján.</p></div></div>
       </div>
-      <div class="accordion-item" data-faq-category="cleaning" data-reveal="rise">
-        <button class="accordion-trigger" aria-expanded="false">Vállalnak bútor-vegytisztítást? <span class="accordion-icon">+</span></button>
-        <div class="accordion-panel"><p>Igen, kárpitozott bútorok és szőnyegek vegytisztítását is vállaljuk, külön időpont-egyeztetés alapján.</p></div>
-      </div>
-      <div class="accordion-item" data-faq-category="cleaning" data-reveal="rise">
-        <button class="accordion-trigger" aria-expanded="false">Vállalnak felújítás utáni takarítást? <span class="accordion-icon">+</span></button>
-        <div class="accordion-panel"><p>Igen, a felújítás utáni takarítás egyik fő szolgáltatásunk — a por- és törmelékmentesítéstől az ablaktisztításig mindent elvégzünk.</p></div>
+      <div class="qa" data-faq-category="cleaning">
+        <h3><button type="button" class="qa-q" id="q11" aria-expanded="false" aria-controls="a11">Vállalnak felújítás utáni takarítást?<i data-lucide="plus" class="icon " aria-hidden="true"></i></button></h3>
+        <div class="qa-a" id="a11" role="region" aria-labelledby="q11" inert><div><p>Igen, a felújítás utáni takarítás egyik fő szolgáltatásunk — a por- és törmelékmentesítéstől az ablaktisztításig mindent elvégzünk.</p></div></div>
       </div>
     </div>
   </div>
 </section>
 
-<!-- ===================== EXTENDED SEO / PRICING CONTENT ===================== -->
-<section class="seo-content" id="seo-content">
-  <div class="container">
-    <div class="seo-card">
-      <h2 data-reveal="curtain">kitakarítunk kft. — takarítási vállalkozás Budapesten</h2>
-      <p data-reveal="up" data-delay="100">A kitakarítunk kft. egy modern háztartási takarítási szolgáltatás, amely leveszi a válláról a takarítás terhét, hogy több ideje maradjon a fontos dolgokra. Alaposan ellenőrzött, képzett szakembereink prémium, környezetbarát vegyszerekkel dolgoznak Budapest és környéke otthonaiban és irodáiban.</p>
-      <p data-reveal="up" data-delay="180">Legyen szó heti fenntartó takarításról, egyszeri nagytakarításról vagy felújítás utáni portalanításról, csapatunk átlátható árazással és gondos munkával áll rendelkezésére.</p>
-
-      <div class="price-tables">
-      <div class="price-table" data-reveal="rise">
+<section class="section section--soft" id="seo-content">
+  <div class="wrap">
+    <h2 data-dust>kitakarítunk kft. — takarítási vállalkozás Budapesten</h2>
+    <p class="lead">A kitakarítunk kft. egy modern háztartási takarítási szolgáltatás, amely leveszi a válláról a takarítás terhét, hogy több ideje maradjon a fontos dolgokra. Alaposan ellenőrzött, képzett szakembereink prémium, környezetbarát vegyszerekkel dolgoznak Budapest és környéke otthonaiban és irodáiban.</p>
+    <p class="lead">Legyen szó heti fenntartó takarításról, egyszeri nagytakarításról vagy felújítás utáni portalanításról, csapatunk átlátható árazással és gondos munkával áll rendelkezésére.</p>
+    <div class="table-grid">
+      <div class="price-table" data-pop>
         <h3>Nagytakarítás Budapesten és környékén (Ft/m²)</h3>
-        <table>
-          <tr><th>Típus</th><th>Ár</th></tr>
-          <tr><td>Ház</td><td>900 Ft</td></tr>
-          <tr><td>Nyaraló</td><td>800 Ft</td></tr>
-          <tr><td>Iroda</td><td>800 Ft</td></tr>
-          <tr><td>Lakás</td><td>900 Ft</td></tr>
-        </table>
+        <table><thead><tr><th scope="col">Típus</th><th scope="col">Ár</th></tr></thead><tbody><tr><th scope="row">Ház</th><td>900 Ft</td></tr><tr><th scope="row">Nyaraló</th><td>800 Ft</td></tr><tr><th scope="row">Iroda</th><td>800 Ft</td></tr><tr><th scope="row">Lakás</th><td>900 Ft</td></tr></tbody></table>
       </div>
-      <div class="price-table" data-reveal="rise">
+      <div class="price-table" data-pop>
         <h3>Felújítás utáni takarítás (Ft/m²)</h3>
-        <table>
-          <tr><th>Típus</th><th>Ár</th></tr>
-          <tr><td>Ház</td><td>1 300 Ft</td></tr>
-          <tr><td>Lakás</td><td>1 300 Ft</td></tr>
-          <tr><td>Nyaraló</td><td>1 150 Ft</td></tr>
-          <tr><td>Iroda</td><td>1 150 Ft</td></tr>
-        </table>
+        <table><thead><tr><th scope="col">Típus</th><th scope="col">Ár</th></tr></thead><tbody><tr><th scope="row">Ház</th><td>1 300 Ft</td></tr><tr><th scope="row">Lakás</th><td>1 300 Ft</td></tr><tr><th scope="row">Nyaraló</th><td>1 150 Ft</td></tr><tr><th scope="row">Iroda</th><td>1 150 Ft</td></tr></tbody></table>
       </div>
-      <div class="price-table" data-reveal="rise">
+      <div class="price-table" data-pop>
         <h3>Kiegészítő szolgáltatások árlistája</h3>
-        <table>
-          <tr><th>Szolgáltatás</th><th>Ár</th></tr>
-          <tr><td>Fürdőszoba takarítás</td><td>3 200 Ft</td></tr>
-          <tr><td>Hűtő tisztítás</td><td>3 400 Ft</td></tr>
-          <tr><td>Konyhagép tisztítás</td><td>5 000 Ft</td></tr>
-          <tr><td>Mosogatás</td><td>5 000 Ft</td></tr>
-          <tr><td>Vasalás</td><td>5 000 Ft/óra</td></tr>
-          <tr><td>Erkély</td><td>3 400 Ft</td></tr>
-          <tr><td>Háziállat alom</td><td>3 300 Ft</td></tr>
-          <tr><td>Ablaktisztítás</td><td>3 500–4 200 Ft</td></tr>
-        </table>
-      </div>
+        <table><thead><tr><th scope="col">Szolgáltatás</th><th scope="col">Ár</th></tr></thead><tbody><tr><th scope="row">Fürdőszoba takarítás</th><td>3 200 Ft</td></tr><tr><th scope="row">Hűtő tisztítás</th><td>3 400 Ft</td></tr><tr><th scope="row">Konyhagép tisztítás</th><td>5 000 Ft</td></tr><tr><th scope="row">Mosogatás</th><td>5 000 Ft</td></tr><tr><th scope="row">Vasalás</th><td>5 000 Ft/óra</td></tr><tr><th scope="row">Erkély</th><td>3 400 Ft</td></tr><tr><th scope="row">Háziállat alom</th><td>3 300 Ft</td></tr><tr><th scope="row">Ablaktisztítás</th><td>3 500–4 200 Ft</td></tr></tbody></table>
       </div>
     </div>
   </div>
 </section>
 
-<!-- ===================== CONTACT ===================== -->
-<section class="contact" id="kapcsolat">
-  <div class="container">
-    <h2 data-reveal="curtain">Hol talál meg minket?</h2>
-    <p>Kérjen ajánlatot telefonon vagy e-mailben: írja meg a lakás vagy iroda méretét és az Önnek megfelelő időpontot.</p>
+<section class="section section--yellow contact" id="kapcsolat">
+  <div class="wrap">
+    <h2 data-dust>Hol talál meg minket?</h2>
+    <p class="lead">Kérjen ajánlatot telefonon vagy e-mailben: írja meg a lakás vagy iroda méretét és az Önnek megfelelő időpontot.</p>
     <ul class="contact-list">
-      <li><i data-lucide="phone" class="icon" aria-hidden="true"></i><a href="tel:+36300000000">+36 30 000 0000</a></li>
-      <li><i data-lucide="mail" class="icon" aria-hidden="true"></i><a href="mailto:info@example.com?subject=Aj%C3%A1nlatk%C3%A9r%C3%A9s">info@example.com</a></li>
-      <li><i data-lucide="map-pin" class="icon" aria-hidden="true"></i><span>Minta utca 1., 1000 Budapest</span></li>
+      <li data-pop><a href="tel:+36300000000"><i data-lucide="phone" class="icon " aria-hidden="true"></i>+36 30 000 0000</a></li>
+      <li data-pop><a href="mailto:info@example.com?subject=Aj%C3%A1nlatk%C3%A9r%C3%A9s"><i data-lucide="mail" class="icon " aria-hidden="true"></i>info@example.com</a></li>
+      <li data-pop><span><i data-lucide="map-pin" class="icon " aria-hidden="true"></i>Minta utca 1., 1000 Budapest</span></li>
     </ul>
     <p>Takarítóink Budapest teljes területén és a fővárosi agglomerációban is vállalnak munkát.</p>
   </div>
 </section>
 
-<!-- ===================== FOOTER ===================== -->
-<footer class="site-footer">
-  <div class="container footer-grid">
+</main>
+
+<footer class="footer">
+  <div class="wrap footer-grid">
     <div class="footer-brand">
-      <a href="#top" class="logo">
-        <img class="logo-icon" src="images/logokitakaritunk.png" alt="" aria-hidden="true">
-        kitakarítunk kft<span class="dot">.</span>
-      </a>
+      <a href="#top" class="logo"><img src="images/opt/logo-80.webp" width="40" height="40" alt=""><span>kitakarítunk <small>kft</small></span></a>
       <p>Otthon- és irodatakarítás Budapesten.</p>
-      <div class="social-icons">
-        <button type="button" class="social-btn" aria-label="Facebook (demó)">FB</button>
-        <button type="button" class="social-btn" aria-label="Instagram (demó)">IG</button>
-        <button type="button" class="social-btn" aria-label="WhatsApp (demó)">WA</button>
-        <button type="button" class="social-btn" aria-label="Messenger (demó)">MS</button>
-      </div>
-      <span class="footer-copyright">© kitakarítunk kft., 2026</span>
+      <div class="socials"><button type="button" class="social-btn " aria-label="Facebook (demó)" data-abbr="FB"></button><button type="button" class="social-btn " aria-label="Instagram (demó)" data-abbr="IG"></button><button type="button" class="social-btn " aria-label="WhatsApp (demó)" data-abbr="WA"></button><button type="button" class="social-btn " aria-label="Messenger (demó)" data-abbr="MS"></button></div>
+      <p class="copyright">© kitakarítunk kft., 2026</p>
     </div>
-    <div class="footer-col">
-      <h4>Rólunk</h4>
-      <a href="#arak">Árak</a>
-      <a href="#szolgaltatasaink">Szolgáltatások</a>
-      <a href="#gyik">Kérdések</a>
-      <a href="mailto:info@example.com?subject=Jelentkez%C3%A9s%20takar%C3%ADt%C3%B3k%C3%A9nt">Munka</a>
-    </div>
-    <div class="footer-col">
-      <h4>Szolgáltatásaink</h4>
-      <a href="#hogyan-takaritunk">Felújítás utáni takarítás</a>
-      <a href="#seo-content">Nagytakarítás</a>
-      <a href="#arak">Fenntartó takarítás</a>
-      <a href="#seo-content">Vegytisztítás</a>
-    </div>
-    <div class="footer-col">
-      <h4>Kapcsolat</h4>
-      <a href="tel:+36300000000">+36 30 000 0000</a>
-      <a href="mailto:info@example.com">info@example.com</a>
-      <p>Minta utca 1., 1000 Budapest</p>
-    </div>
+    <div class="footer-col"><h2>Rólunk</h2><a href="#arak">Árak</a><a href="#szolgaltatasaink">Szolgáltatások</a><a href="#gyik">Kérdések</a><a href="mailto:info@example.com?subject=Jelentkez%C3%A9s%20takar%C3%ADt%C3%B3k%C3%A9nt">Munka</a></div>
+    <div class="footer-col"><h2>Szolgáltatásaink</h2><a href="#hogyan-takaritunk">Felújítás utáni takarítás</a><a href="#seo-content">Nagytakarítás</a><a href="#arak">Fenntartó takarítás</a><a href="#seo-content">Vegytisztítás</a></div>
+    <div class="footer-col"><h2>Kapcsolat</h2><a href="tel:+36300000000">+36 30 000 0000</a><a href="mailto:info@example.com">info@example.com</a><p>Minta utca 1., 1000 Budapest</p></div>
   </div>
-  <div class="container footer-bottom">
-    <p class="demo-note">Ez egy koncepció weboldal: a cég, az elérhetőségek, a vélemények és a számadatok fiktívek.</p>
+  <div class="wrap footer-bottom">
+    <p>Ez egy koncepció weboldal: a cég, az elérhetőségek, a vélemények és a számadatok fiktívek.</p>
     <a class="varbro-pill" href="https://varbro.pro" target="_blank" rel="noopener">Made by VarBro</a>
   </div>
 </footer>
 
-<button type="button" class="cta-btn fab-cta" aria-label="Takarítást rendelek">
-    <span class="fab-cta-text">Takarítást<br>rendelek</span>
-</button>
-
-<script src="https://unpkg.com/lucide@latest/dist/umd/lucide.js"></script>
-<script src="js/script.js"></script>
-<script src="vendor/gsap.min.js"></script>
-<script src="vendor/ScrollTrigger.min.js"></script>
-<script src="vendor/lenis.min.js"></script>
-<script src="js/motion.js"></script>
+<button type="button" class="cta-btn btn fab" inert>Takarítást rendelek</button>
 </body>
 </html>
