@@ -133,6 +133,16 @@ i.icon { display: inline-block; }
 .fly--4 { right: 2%; bottom: 34%; transform: rotate(-7deg); }
 .fly--5 { left: 34%; bottom: -14px; transform: rotate(-4deg); }
 
+/* Entrance: transform only, so nothing is hidden while it plays. */
+.hero h1 span, .hero-sub, .actions, .hero-rating { animation: rise var(--slow) var(--ease-pop) backwards; }
+.hero h1 span:nth-child(2) { animation-delay: .07s; }
+.hero-sub { animation-delay: .14s; }
+.actions { animation-delay: .21s; }
+.hero-rating { animation-delay: .28s; }
+.stage-photo { animation: grow var(--slow) var(--ease-pop) backwards; }
+@keyframes rise { from { transform: translateY(28px); } }
+@keyframes grow { from { transform: scale(.94); } }
+
 /* ===== Why us ===== */
 .feature-grid { display: grid; gap: 48px 24px; }
 .feature img { width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover; border-radius: var(--r-big); margin-bottom: 20px; }

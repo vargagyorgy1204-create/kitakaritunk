@@ -3,6 +3,13 @@
 // the page stays in its finished state: nothing below runs.
 (function () {
   if (!window.gsap || !window.ScrollTrigger || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
+  // Start once the browser has finished the first render, so setup never competes with it.
+  function whenIdle(fn) {
+    var run = function () { if (window.requestIdleCallback) requestIdleCallback(fn, { timeout: 800 }); else setTimeout(fn, 200); };
+    if (document.readyState === 'complete') run(); else window.addEventListener('load', run);
+  }
+  whenIdle(function () {
   gsap.registerPlugin(ScrollTrigger);
 
   var IN = 0.45, OUT = 0.7, STAGGER = 0.07, POP = 'back.out(1.7)';
@@ -17,16 +24,23 @@
   }
 
   // Run "play" whenever the element comes into view (from either side), "reset" once it is fully gone.
+  // Observers are far cheaper than one scroll trigger per element.
+  var actions = new Map();
+  var enter = new IntersectionObserver(function (entries) {
+    entries.forEach(function (e) { if (e.isIntersecting) actions.get(e.target).play(); });
+  }, { rootMargin: '-8% 0px -8% 0px' });
+  var leave = new IntersectionObserver(function (entries) {
+    entries.forEach(function (e) { if (!e.isIntersecting) actions.get(e.target).reset(); });
+  });
   function replay(el, play, reset) {
-    ScrollTrigger.create({ trigger: el, start: 'top 92%', end: 'bottom 8%', onEnter: play, onEnterBack: play });
-    ScrollTrigger.create({ trigger: el, start: 'top bottom', end: 'bottom top', onLeave: reset, onLeaveBack: reset });
+    actions.set(el, { play: play, reset: reset });
+    enter.observe(el);
+    leave.observe(el);
   }
 
   /* ---------- Hero ---------- */
-  // Transform only for the headline and photo, so the first paint is not delayed.
-  gsap.from('.hero h1 span, .hero-sub, .actions, .hero-rating', { y: 28, duration: IN, stagger: STAGGER, ease: POP });
-  gsap.from('.stage-photo', { scale: 0.94, duration: IN, ease: POP });
-  gsap.from('.chip', { scale: 0, rotation: -25, duration: IN, delay: 0.3, stagger: STAGGER, ease: POP });
+  // The headline and photo are already on screen (first paint stays fast); the mess pops up around them.
+  gsap.from('.chip', { scale: 0, rotation: -25, duration: IN, stagger: STAGGER, ease: POP });
 
   // "Ki!": scrolling flings every bit of mess out of the screen; scrolling up brings it back.
   var range = wide ? { start: 0, end: 380 } : { trigger: '.stage', start: 'top 45%', end: 'center 20%' };
@@ -42,32 +56,39 @@
 
   /* ---------- Items pop in ---------- */
   // Opacity (not visibility) so hidden items stay reachable by keyboard; focus shows them at once.
+  // Items already on screen are left alone: hiding them now would make them blink.
   gsap.utils.toArray('[data-pop]').forEach(function (el) {
     var order = Array.prototype.indexOf.call(el.parentElement.children, el);
-    var tween = gsap.fromTo(el, { opacity: 0, y: 40, scale: 0.92 },
-      { opacity: 1, y: 0, scale: 1, duration: IN, delay: (order % 4) * STAGGER, ease: POP, paused: true, clearProps: 'transform' });
-    replay(el, function () { tween.play(); }, function () { tween.pause(0); });
-    el.addEventListener('focusin', function () { tween.progress(1); });
+    var tween = null;
+    var build = function () {
+      return tween || (tween = gsap.fromTo(el, { opacity: 0, y: 40, scale: 0.92 },
+        { opacity: 1, y: 0, scale: 1, duration: IN, delay: (order % 4) * STAGGER, ease: POP, paused: true }));
+    };
+    replay(el, function () { if (tween) tween.play(); }, function () { build().pause(0); });
+    el.addEventListener('focusin', function () { if (tween) tween.progress(1); });
   });
 
   /* ---------- Headings kick up dust ---------- */
   gsap.utils.toArray('[data-dust]').forEach(function (el) {
-    el.style.position = 'relative';
-    var bits = [];
-    for (var i = 0; i < 9; i++) {
-      var bit = document.createElement('span');
-      bit.className = 'dust';
-      bit.setAttribute('aria-hidden', 'true');
-      bit.style.left = (4 + i * 5) + '%';
-      bit.style.top = '45%';
-      el.appendChild(bit);
-      bits.push(bit);
-    }
-    var burst = gsap.fromTo(bits,
-      { x: 0, y: 0, opacity: 1, scale: function (i) { return 0.5 + (i % 3) * 0.4; } },
-      { x: function (i) { return (i - 4) * 26; }, y: function (i) { return (i % 2 ? 1 : -1) * (50 + (i % 3) * 26); },
-        opacity: 0, scale: 0.2, duration: OUT, ease: 'power3.out', paused: true, immediateRender: false });
-    replay(el, function () { burst.restart(); }, function () { burst.pause(0); gsap.set(bits, { opacity: 0 }); });
+    var burst = null;
+    var build = function () {
+      el.style.position = 'relative';
+      var bits = [];
+      for (var i = 0; i < 9; i++) {
+        var bit = document.createElement('span');
+        bit.className = 'dust';
+        bit.setAttribute('aria-hidden', 'true');
+        bit.style.left = (4 + i * 5) + '%';
+        bit.style.top = '45%';
+        el.appendChild(bit);
+        bits.push(bit);
+      }
+      return gsap.fromTo(bits,
+        { x: 0, y: 0, opacity: 1, scale: function (i) { return 0.5 + (i % 3) * 0.4; } },
+        { x: function (i) { return (i - 4) * 26; }, y: function (i) { return (i % 2 ? 1 : -1) * (50 + (i % 3) * 26); },
+          opacity: 0, scale: 0.2, duration: OUT, ease: 'power3.out', paused: true, immediateRender: false });
+    };
+    replay(el, function () { (burst || (burst = build())).restart(); }, function () { if (burst) burst.pause(0).targets().forEach(function (b) { b.style.opacity = 0; }); });
   });
 
   /* ---------- Task list: each task ticks as it scrolls up, and its grime flies off ---------- */
@@ -90,7 +111,7 @@
   counter.textContent = '0';
   replay(counter, function () { count.play(); }, function () { count.pause(0); counter.textContent = '0'; });
 
-  // Images and opened panels change the page height; keep trigger positions right.
-  window.addEventListener('load', function () { ScrollTrigger.refresh(); });
+  // Opened panels change the page height; keep trigger positions right.
   document.addEventListener('toggle', function () { ScrollTrigger.refresh(); }, true);
+  });
 })();
