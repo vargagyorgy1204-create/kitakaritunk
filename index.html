@@ -6,17 +6,16 @@
 <title>kitakarítunk kft. — Takarítási szolgáltatás Budapesten</title>
 <meta name="description" content="kitakarítunk kft. — koncepció weboldal: otthon- és irodatakarítás, nagytakarítás, felújítás utáni takarítás és ablaktisztítás Budapesten.">
 <meta name="robots" content="noindex">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🧼</text></svg>">
 <link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="vendor/lenis.css">
+<link rel="stylesheet" href="css/redesign.css">
 <script>
   // Hide an already-closed promo bar before first paint.
   try { if (sessionStorage.getItem('promoBarClosed')) document.documentElement.classList.add('promo-closed'); } catch (e) {}
 </script>
 </head>
-<body>
+<body class="dir-a">
 
 <!-- ===================== PROMO BAR ===================== -->
 <div class="promo-bar" id="promoBar" role="region" aria-roledescription="körhinta" aria-label="Hírek és ajánlatok">
@@ -53,74 +52,55 @@
 </div>
 
 <!-- ===================== HEADER ===================== -->
-<header class="site-header" id="top">
-  <div class="container header-row header-row--top">
-    <a href="#top" class="logo">
-      <img class="logo-icon" src="images/logokitakaritunk.png" alt="" aria-hidden="true">
-      kitakarítunk kft<span class="dot">.</span>
-    </a>
-
-    <nav class="main-nav" aria-label="Szolgáltatások">
+<header class="x-header" id="top">
+  <div class="x-wrap x-bar">
+    <a href="#top" class="x-logo">kitakarítunk <small>kft</small></a>
+    <nav class="x-nav" aria-label="Szolgáltatások">
       <a href="#hogyan-takaritunk">Felújítás utáni takarítás</a>
       <a href="#seo-content">Nagytakarítás</a>
       <a href="#arak">Fenntartó takarítás</a>
       <a href="#seo-content">Vegytisztítás</a>
       <a href="#seo-content">Ablaktisztítás</a>
     </nav>
-
-    <div class="header-right">
-      <a href="tel:+36300000000" class="phone-block">
-        <i data-lucide="phone" class="icon phone-icon" aria-hidden="true"></i>
-        <span class="phone-number">+36 30 000 0000</span>
-      </a>
-      <button type="button" class="hamburger-toggle" aria-label="Menü megnyitása" aria-expanded="false" aria-controls="sidePanel">
-        <span></span><span></span><span></span>
-      </button>
-      <button type="button" class="hamburger" aria-label="Menü megnyitása" aria-expanded="false">
-        <span></span><span></span><span></span>
-      </button>
-    </div>
+    <a href="tel:+36300000000" class="x-phone" aria-label="Telefon: +36 30 000 0000">
+      <i data-lucide="phone" class="icon" aria-hidden="true"></i><span>+36 30 000 0000</span>
+    </a>
+    <a href="#kapcsolat" class="x-btn x-head-cta">Ajánlatot kérek</a>
+    <button type="button" class="hamburger" aria-label="Menü megnyitása" aria-expanded="false" aria-controls="menu">
+      <b class="x-open"><i data-lucide="menu" class="icon icon--lg" aria-hidden="true"></i></b>
+      <b class="x-shut"><i data-lucide="x" class="icon icon--lg" aria-hidden="true"></i></b>
+    </button>
   </div>
-
-  <div class="mobile-nav">
-    <a href="#hogyan-takaritunk">Felújítás utáni takarítás</a>
-    <a href="#seo-content">Nagytakarítás</a>
-    <a href="#arak">Fenntartó takarítás</a>
-    <a href="#seo-content">Vegytisztítás</a>
-    <a href="#seo-content">Ablaktisztítás</a>
-    <a href="tel:+36300000000" class="phone-number">+36 30 000 0000</a>
-    <button type="button" class="cta-btn">Takarítást rendelek</button>
-  </div>
-
-  <div class="side-panel-backdrop" id="sidePanelBackdrop"></div>
-  <aside class="side-panel" id="sidePanel" aria-hidden="true">
-    <button type="button" class="side-panel-close" aria-label="Menü bezárása">×</button>
-    <nav class="side-panel-nav" aria-label="Gyors navigáció">
-      <a href="#szolgaltatasaink" class="side-panel-featured">→ Szolgáltatások</a>
+  <div class="mobile-nav" id="menu">
+      <a href="#hogyan-takaritunk">Felújítás utáni takarítás</a>
+      <a href="#seo-content">Nagytakarítás</a>
+      <a href="#arak">Fenntartó takarítás</a>
+      <a href="#seo-content">Vegytisztítás</a>
+      <a href="#seo-content">Ablaktisztítás</a>
+      <a href="#szolgaltatasaink">Szolgáltatások</a>
       <a href="#arak">Árak</a>
       <a href="#velemenyek">Vélemények</a>
       <a href="#gyik">GYIK</a>
-    </nav>
-  </aside>
+      <a href="tel:+36300000000">+36 30 000 0000</a>
+      <button type="button" class="cta-btn x-btn">Takarítást rendelek</button>
+  </div>
 </header>
 
 <!-- ===================== HERO ===================== -->
-<section class="hero">
-  <div class="hero-inner">
-    <div class="hero-image" data-reveal="image" data-delay="0">
-      <img src="images/heropic.png" alt="Takarító szakember munka közben egy világos budapesti otthonban" loading="eager">
-    </div>
-    <div class="hero-text-wrap">
-      <div class="hero-text">
-        <h1 data-reveal="up" data-delay="0">Kitakarítunk az <span class="accent-light">otthonában</span></h1>
-        <p class="hero-subtitle" data-reveal="up" data-delay="100">Megbízható otthon- és irodatakarítás Budapesten</p>
-        <div class="hero-actions" data-reveal="up" data-delay="200">
-          <div class="hero-rating">
-            <span class="stars">★★★★★</span>
-            <span>4,92 / 5 · 1015 vélemény</span>
-          </div>
-        </div>
+<section class="x-hero a-hero">
+  <div class="x-wrap a-grid">
+    <div class="a-copy">
+      <h1 class="x-title"><span>Kitakarítunk</span> <span>az otthonában</span></h1>
+      <p class="x-sub">Megbízható otthon- és irodatakarítás Budapesten</p>
+      <div class="x-actions">
+        <a href="#kapcsolat" class="x-btn x-btn--big">Ajánlatot kérek</a>
+        <a href="#arak" class="x-link">Árak megtekintése</a>
       </div>
+      <p class="x-rating"><span aria-hidden="true">★★★★★</span> 4,92 / 5, 1015 vélemény alapján</p>
+    </div>
+    <div class="a-stage">
+      <div class="a-photo"><img src="images/hero-cleaners.jpg" width="1200" height="800" alt="Takarító gumikesztyűben, sárga szivaccsal ablakot tisztít" fetchpriority="high"></div>
+      <div class="a-mess" aria-hidden="true"><span class="a-fly a-fly--1"><span class="a-chip">por</span></span><span class="a-fly a-fly--2"><span class="a-chip">vízkő</span></span><span class="a-fly a-fly--3"><span class="a-chip">zsírfolt</span></span><span class="a-fly a-fly--4"><span class="a-chip">morzsa</span></span><span class="a-fly a-fly--5"><span class="a-chip">pormacska</span></span></div>
     </div>
   </div>
 </section>
@@ -317,7 +297,7 @@
       </ul>
     </div>
     <div class="protection-images">
-      <img src="images/protection-1.jpg" alt="Szerződés aláírása" loading="lazy" data-reveal="image" data-delay="0">
+      <img src="images/protection-1.jpg" width="1200" height="801" alt="Szerződés aláírása" loading="lazy" data-reveal="image" data-delay="0">
     </div>
   </div>
 </section>
@@ -620,5 +600,9 @@
 
 <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.js"></script>
 <script src="js/script.js"></script>
+<script src="vendor/gsap.min.js"></script>
+<script src="vendor/ScrollTrigger.min.js"></script>
+<script src="vendor/lenis.min.js"></script>
+<script src="js/motion.js"></script>
 </body>
 </html>

@@ -409,18 +409,22 @@ document.addEventListener('DOMContentLoaded', function () {
   });
 });
 
-/* ---------- Sticky floating CTA badge (.fab-cta) ----------
-   Visible throughout the page, but steps aside while the footer's
-   bottom strip is on screen so it never covers the concept notice. */
+/* ---------- Floating CTA: appears after the hero, steps aside at the footer ---------- */
 (function () {
   var fab = document.querySelector('.fab-cta');
-  if (!fab) return;
-  fab.classList.add('fab-cta--visible');
-  var footerBottom = document.querySelector('.footer-bottom');
-  if (!footerBottom || !('IntersectionObserver' in window)) return;
-  new IntersectionObserver(function (entries) {
-    var covered = entries[entries.length - 1].isIntersecting;
-    fab.classList.toggle('fab-cta--visible', !covered);
-    fab.inert = covered;
-  }).observe(footerBottom);
+  if (!fab || !('IntersectionObserver' in window)) return;
+  var seen = new Map();
+  var io = new IntersectionObserver(function (entries) {
+    entries.forEach(function (e) { seen.set(e.target, e.isIntersecting); });
+    var hide = Array.from(seen.values()).some(Boolean);
+    fab.classList.toggle('fab-cta--visible', !hide);
+    fab.inert = hide;
+  });
+  document.querySelectorAll('.x-hero, .footer-bottom').forEach(function (el) { io.observe(el); });
 })();
+
+/* ---------- Menu: Escape closes it ---------- */
+document.addEventListener('keydown', function (e) {
+  var button = document.querySelector('.hamburger.open');
+  if (e.key === 'Escape' && button) { button.click(); button.focus(); }
+});
