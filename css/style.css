@@ -415,7 +415,7 @@ i.icon { display: inline-block; }
 .fab.is-visible:hover { transform: scale(1.07); }
 .fab.is-visible:active { transform: scale(.96); }
 .fab-ring { position: absolute; inset: 0; width: 100%; height: 100%; fill: currentColor; font-family: var(--display); font-size: 14.5px; font-weight: 800; animation: fab-turn 16s linear infinite; }
-.fab:hover .fab-ring, .fab:focus-visible .fab-ring { animation-play-state: paused; }
+.fab:not(.is-visible) .fab-ring, .fab:hover .fab-ring, .fab:focus-visible .fab-ring { animation-play-state: paused; }
 @keyframes fab-turn { to { rotate: 1turn; } }
 .fab-core { position: absolute; inset: 22%; display: flex; align-items: center; justify-content: center; border-radius: 50%; background: var(--ink); color: #fff; line-height: 0; }
 .fab-core .icon { width: 28px; height: 28px; }
