@@ -340,7 +340,8 @@ i.icon { display: inline-block; }
 .member:hover img { transform: scale(1.04); }
 .member-head { position: absolute; z-index: 1; left: 0; right: 0; bottom: 0; display: flex; flex-direction: column; padding: 56px 72px 20px 20px; background: linear-gradient(transparent, rgba(0,0,0,.85) 55%); }
 .member-name { font-family: var(--display); font-size: 21px; font-weight: 800; }
-.member-rating { font-size: 14px; }
+.member-rating { font-size: 14px; text-shadow: 0 1px 4px rgba(0,0,0,.9); }
+.rating-stars { color: var(--yellow); letter-spacing: 2px; }
 .member-bio { position: absolute; z-index: 2; inset: 0; display: flex; align-items: center; padding: 28px; background: var(--yellow); color: var(--ink); font-size: 18px; font-weight: 600; visibility: hidden; opacity: 0; transform: translateY(100%); transition: transform var(--slow) var(--ease-pop), opacity var(--fast), visibility var(--slow); }
 .member[aria-expanded="true"] .member-bio { visibility: visible; opacity: 1; transform: none; }
 .member-toggle { position: absolute; z-index: 3; right: 16px; bottom: 16px; display: flex; align-items: center; justify-content: center; width: 44px; height: 44px; border-radius: 50%; background: #fff; color: var(--ink); transition: transform var(--slow) var(--ease-pop); }
@@ -355,7 +356,7 @@ i.icon { display: inline-block; }
 /* ===== Reviews ===== */
 .review-grid { display: grid; gap: 16px; }
 .review { display: flex; flex-direction: column; gap: 16px; margin: 0; padding: 28px; border-radius: var(--r-big); background: #fff; }
-.stars { letter-spacing: 3px; }
+.stars { font-size: 20px; letter-spacing: 4px; color: var(--yellow); -webkit-text-stroke: 3px var(--ink); paint-order: stroke fill; }
 .review blockquote { margin: 0; font-size: 20px; line-height: 1.45; flex: 1; }
 .review figcaption { display: flex; align-items: center; gap: 14px; }
 .review figcaption img { width: 56px; height: 56px; border-radius: 50%; }
