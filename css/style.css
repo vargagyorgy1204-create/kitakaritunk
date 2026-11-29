@@ -268,6 +268,10 @@ i.icon { display: inline-block; }
 .task-text strong { font-family: var(--display); font-size: 26px; line-height: 1.2; }
 .task-grime { margin-left: auto; flex-shrink: 0; padding: 6px 14px; border-radius: var(--r-pill); background: var(--ink); color: #fff; font-family: var(--display); font-size: 15px; font-weight: 800; transform: rotate(-6deg); transition: transform .7s cubic-bezier(.55, -.4, .7, .5), opacity .7s; }
 .task.is-done .task-grime { transform: translateX(60vw) rotate(220deg); opacity: 0; }
+/* Flies in once the last grime is gone; "translate" keeps the button's own hover transform free. */
+.tasks-contact { justify-self: start; align-self: start; transition: translate var(--slow) var(--ease-pop) .55s, opacity var(--fast) .55s, transform var(--fast) var(--ease-pop); }
+.tasks-contact.is-waiting { opacity: 0; translate: -120px 0; pointer-events: none; transition: translate var(--fast), opacity var(--fast); }
+.tasks-contact.is-waiting:focus-visible { opacity: 1; translate: 0 0; }
 
 /* ===== Photo + text ===== */
 .split-grid { display: grid; gap: 32px 64px; align-items: center; }
@@ -378,7 +382,10 @@ html.lenis, html.lenis body { height: auto; }
   .fly--1 { left: -36px; }
   .split-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .split--flip .split-photo { order: 2; }
-  .tasks-grid { grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr); }
+  .tasks-grid { grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr); grid-template-rows: auto 1fr; }
+  .tasks-grid h2 { grid-area: 1 / 1; margin-bottom: 0; }
+  .tasks-contact { grid-area: 2 / 1; }
+  .task-list { grid-area: 1 / 2 / span 2; }
   .table-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 }
 @media (min-width: 1081px) {

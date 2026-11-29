@@ -92,12 +92,19 @@
   });
 
   /* ---------- Task list: each task ticks as it scrolls up, and its grime flies off ---------- */
-  gsap.utils.toArray('.task').forEach(function (task) {
+  // The contact button follows the last tick: in after it, out again when it resets.
+  var contact = document.querySelector('.tasks-contact');
+  contact.classList.add('is-waiting');
+  gsap.utils.toArray('.task').forEach(function (task, i, all) {
+    var set = function (done) {
+      task.classList.toggle('is-done', done);
+      if (i === all.length - 1) contact.classList.toggle('is-waiting', !done);
+    };
     task.classList.remove('is-done');
     ScrollTrigger.create({
       trigger: task, start: 'top 68%',
-      onEnter: function () { task.classList.add('is-done'); },
-      onLeaveBack: function () { task.classList.remove('is-done'); }
+      onEnter: function () { set(true); },
+      onLeaveBack: function () { set(false); }
     });
   });
 
