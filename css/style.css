@@ -173,56 +173,73 @@ i.icon { display: inline-block; }
 .service-list p { color: var(--muted-ink); max-width: 52ch; }
 
 /* ===== How we clean: room tour ===== */
-.tour-inner { max-width: 1100px; }
-.room-tabs { margin-bottom: 16px; }
-.tour-progress { display: none; height: 4px; margin-bottom: 16px; border-radius: 4px; background: var(--line); overflow: hidden; }
-.tour-progress span { display: block; height: 100%; background: var(--ink); transform: scaleX(0); transform-origin: 0 50%; }
-.room { position: relative; aspect-ratio: 16 / 9; border-radius: var(--r-big); background: var(--ink); }
+.tour-section .wrap { max-width: 1448px; }
+.tour-inner { position: relative; display: grid; grid-template-columns: minmax(0, 1fr); }
+.tour-inner h2 { margin-bottom: 12px; }
+.tour-inner .lead { margin-bottom: 20px; }
+/* Tabs scroll sideways when they do not fit; auto margins keep them centred when they do. */
+.room-tabs { flex-wrap: nowrap; gap: 8px; margin-bottom: 12px; padding: 5px; overflow-x: auto; scrollbar-width: none; }
+.room-tabs > :first-child { margin-left: auto; }
+.room-tabs > :last-child { margin-right: auto; }
+.room-tab { flex-shrink: 0; }
+.room { position: relative; width: 100%; aspect-ratio: 16 / 9; border-radius: var(--r-big); background: var(--ink); }
 .room-view { position: absolute; z-index: 1; inset: 0; opacity: 0; visibility: hidden; transition: opacity .6s, visibility .6s; }
 .room-view.is-active { opacity: 1; visibility: visible; }
-.room-view > img { width: 100%; height: 100%; object-fit: cover; border-radius: var(--r-big); }
-.hotspot { position: absolute; left: var(--x); top: var(--y); transform: translate(-50%, -50%); }
+.room-view > img { width: 100%; height: 100%; object-fit: cover; object-position: 50% calc(var(--f, .5) * 100%); border-radius: var(--r-big); }
+/* Same crop as the photo above, so a spot stays on its object when the stage is wider than 16:9. */
+.room-canvas { position: absolute; left: 0; width: 100%; aspect-ratio: 16 / 9; top: calc(var(--f, .5) * 100%); translate: 0 calc(var(--f, .5) * -100%); pointer-events: none; }
+.hotspot { position: absolute; left: var(--x); top: var(--y); width: 44px; height: 44px; transform: translate(-50%, -50%); pointer-events: auto; }
 .hotspot.open { z-index: 2; }
-.hotspot button { display: flex; align-items: center; justify-content: center; width: 44px; height: 44px; padding: 0; border: 3px solid #fff; border-radius: 50%; background: var(--yellow); cursor: pointer; box-shadow: 0 4px 14px rgba(0,0,0,.35); transition: transform var(--fast) var(--ease-pop); }
+.hotspot button { position: relative; z-index: 1; display: flex; align-items: center; justify-content: center; width: 44px; height: 44px; padding: 0; border: 3px solid #fff; border-radius: 50%; background: var(--yellow); cursor: pointer; box-shadow: 0 4px 14px rgba(0,0,0,.35); transition: transform var(--fast) var(--ease-pop); }
 .hotspot button::before { content: '+'; font-size: 24px; font-weight: 800; line-height: 1; }
 .hotspot button:hover { transform: scale(1.12); }
 .hotspot button:focus-visible { outline-color: #fff; }
 .hotspot.open button { transform: rotate(45deg); }
-.hotspot-tip { position: absolute; bottom: calc(100% + 10px); left: 50%; translate: -50% 0; width: max-content; max-width: 260px; display: none; padding: 12px 16px; border-radius: var(--r-mid); background: #fff; color: var(--ink); font-size: 14px; line-height: 1.45; box-shadow: 0 16px 32px -12px rgba(0,0,0,.5); }
-.hotspot-tip strong { display: block; margin-bottom: 2px; font-family: var(--display); font-size: 17px; line-height: 1.25; }
-.hotspot.open .hotspot-tip { display: block; animation: pop var(--slow) var(--ease-pop); }
-/* Card placement, chosen per spot so an open card never hides another button. */
-@media (min-width: 600px) {
-  .hotspot.below .hotspot-tip { bottom: auto; top: calc(100% + 10px); }
-  .hotspot.right .hotspot-tip { left: auto; right: 0; translate: none; }
-  .hotspot.left .hotspot-tip { left: 0; translate: none; }
-  .hotspot.to-left .hotspot-tip, .hotspot.to-right .hotspot-tip { top: 50%; bottom: auto; translate: 0 -50%; }
-  .hotspot.to-left .hotspot-tip { left: auto; right: calc(100% + 10px); }
-  .hotspot.to-right .hotspot-tip { left: calc(100% + 10px); right: auto; }
-  .hotspot.end .hotspot-tip { top: auto; bottom: 0; translate: none; }  /* for spots near the bottom edge */
-}
+
+/* One card for every spot: the spot sits on a corner, the card opens towards the middle of the picture. */
+.hotspot-tip { position: absolute; display: none; width: clamp(272px, 26vw, 320px); padding: 22px 24px; border-radius: var(--r-mid); background: #fff; color: var(--ink); font-size: 15px; line-height: 1.45; box-shadow: 0 18px 40px -12px rgba(0,0,0,.55); }
+.hotspot-tip strong { display: block; margin-bottom: 4px; font-family: var(--display); font-size: 18px; line-height: 1.25; }
+.hotspot.open .hotspot-tip { display: block; animation: card-in var(--slow) var(--ease-pop); }
+.q-tl .hotspot-tip { top: 50%; left: 50%; transform-origin: 0 0; }
+.q-tr .hotspot-tip { top: 50%; right: 50%; transform-origin: 100% 0; }
+.q-bl .hotspot-tip { bottom: 50%; left: 50%; transform-origin: 0 100%; }
+.q-br .hotspot-tip { bottom: 50%; right: 50%; transform-origin: 100% 100%; }
+@keyframes card-in { from { opacity: 0; scale: .35; } }
+/* Where a corner card does not fit (small screens): full width under the picture. */
+.hotspot.q-under { position: static; transform: none; }
+.hotspot.q-under button { position: absolute; left: var(--x); top: var(--y); translate: -50% -50%; }
+.hotspot.q-under .hotspot-tip { top: calc(100% + 12px); left: 0; right: 0; width: auto; padding: 16px 20px; border: 2px solid var(--ink); box-shadow: none; transform-origin: 50% 0; }
+
+.tour-progress { display: none; height: 6px; margin-top: 14px; border-radius: 6px; background: #E4E4DF; overflow: hidden; }
+.tour-progress span { display: block; height: 100%; background: var(--yellow); transform: scaleX(0); transform-origin: 0 50%; }
 .room-hint { display: none; }
+
+/* From tablet up the heading lies on the picture, on a soft dark corner. */
+@media (min-width: 600px) {
+  .tour-inner { grid-template-areas: 'tabs' 'stage' 'bar'; }
+  .room-tabs { grid-area: tabs; }
+  .room { grid-area: stage; }
+  .tour-progress { grid-area: bar; }
+  .tour-inner h2 { grid-area: stage; z-index: 2; align-self: start; justify-self: start; margin: 0; padding: 28px 32px; color: #fff; text-shadow: 0 2px 16px rgba(0,0,0,.45); pointer-events: none; }
+  .tour-inner .lead { position: absolute; width: 1px; height: 1px; margin: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+  .room-view::after { content: ''; position: absolute; left: 0; top: 0; width: max(74%, 700px); max-width: 100%; height: max(60%, 280px); border-radius: var(--r-big) 0 0 0; background: radial-gradient(100% 100% at 0 0, rgba(0,0,0,.76), rgba(0,0,0,.64) 68%, transparent 100%); pointer-events: none; }
+  .room-canvas { z-index: 1; }
+}
 
 /* Pinned: the stage stays put while the tall track scrolls past (15 steps). */
 .tour-section:has(.is-pinned) { padding: 0; }
 .tour.is-pinned { height: calc(100svh - 72px + 15 * 30svh); view-timeline: --tour block; view-timeline-inset: 72px 0; }
 .is-pinned .tour-stick { position: sticky; top: 72px; display: flex; align-items: center; height: calc(100svh - 72px); }
-.is-pinned .tour-inner { width: 100%; max-width: min(1100px, max(600px, (100svh - 310px) * 16 / 9)); margin: 0 auto; }
-.is-pinned h2 { font-size: clamp(30px, 5.4svh, 52px); margin-bottom: 10px; }
-.is-pinned .lead { margin-bottom: 16px; }
+.is-pinned .room { max-height: 75svh; }
 .is-pinned .tour-progress { display: block; }
 @keyframes fill { to { transform: scaleX(1); } }
 @supports ((animation-timeline: scroll()) and (animation-range: 0% 100%)) {
   .is-pinned .tour-progress span { animation: fill linear both; animation-timeline: --tour; animation-range: contain 0% contain 100%; }
 }
-@media (max-height: 760px) { .is-pinned .lead { display: none; } }
 
-/* Phones: the open card sits under the picture, so it is never cut off. */
-@media (max-width: 599px) {
-  .room { margin-bottom: 150px; }
-  .hotspot { position: static; transform: none; }
-  .hotspot button { position: absolute; left: var(--x); top: var(--y); translate: -50% -50%; }
-  .hotspot .hotspot-tip { top: calc(100% + 12px); bottom: auto; left: 0; right: 0; translate: none; width: auto; max-width: none; border: 2px solid var(--ink); box-shadow: none; }
+/* Room under the picture for the full-width card. */
+@media (max-width: 899px) {
+  .tour:not(.is-pinned) .room { margin-bottom: 150px; }
   .room-hint { display: block; position: absolute; left: 0; right: 0; top: calc(100% + 16px); color: var(--muted); font-size: 15px; }
 }
 

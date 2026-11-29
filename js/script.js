@@ -95,11 +95,36 @@
   var tour = $('.tour');
   var views = $$('.room-view', tour);
   var roomTabs = $$('.room-tab', tour);
+  // Which corner of the card sits on the spot: the one matching the spot's quarter of the picture.
+  // If that card would leave the picture or hide another spot (small screens), it goes underneath.
+  var placeCard = function (spot) {
+    var view = spot.closest('.room-view'), tip = $('.hotspot-tip', spot);
+    spot.classList.remove('q-tl', 'q-tr', 'q-bl', 'q-br', 'q-under');
+    var box = view.getBoundingClientRect(), dot = $('button', spot).getBoundingClientRect();
+    var x = dot.left + dot.width / 2 - box.left, y = dot.top + dot.height / 2 - box.top;
+    var left = x < box.width / 2, top = y < box.height / 2;
+    var corner = 'q-' + (top ? 't' : 'b') + (left ? 'l' : 'r');
+    spot.classList.add(corner);
+    if (tour.classList.contains('is-pinned')) return;
+    var w = tip.offsetWidth, h = tip.offsetHeight;
+    var x0 = box.left + (left ? x : x - w), y0 = box.top + (top ? y : y - h);
+    var fits = x0 >= box.left && x0 + w <= box.right && y0 >= box.top && y0 + h <= box.bottom;
+    var covers = $$('.hotspot button', view).some(function (b) {
+      var r = b.getBoundingClientRect();
+      return !spot.contains(b) && r.left < x0 + w && r.right > x0 && r.top < y0 + h && r.bottom > y0;
+    });
+    // Narrow pictures leave no room for a corner card beside the cleaner.
+    if (!fits || covers || box.width < 850) {
+      spot.classList.remove(corner);
+      spot.classList.add('q-under');
+    }
+  };
   var openSpot = function (spot) {
     $$('.hotspot', tour).forEach(function (s) {
       s.classList.toggle('open', s === spot);
       $('button', s).setAttribute('aria-expanded', String(s === spot));
     });
+    if (spot) placeCard(spot);
   };
   var showRoom = function (index) {
     views.forEach(function (v, i) {
@@ -107,6 +132,9 @@
       v.inert = i !== index;
     });
     press(roomTabs, roomTabs[index]);
+    // Bring the chosen tab into the middle of the sideways-scrolling row.
+    var tab = roomTabs[index], row = tab.parentNode;
+    row.scrollLeft += tab.getBoundingClientRect().left + tab.offsetWidth / 2 - row.getBoundingClientRect().left - row.clientWidth / 2;
   };
 
   var pinQuery = window.matchMedia('(min-width: 900px) and (min-height: 640px) and (prefers-reduced-motion: no-preference)');
@@ -135,7 +163,11 @@
     if (window.ScrollTrigger) window.ScrollTrigger.refresh();
   };
   window.addEventListener('scroll', follow, { passive: true });
-  window.addEventListener('resize', follow);
+  window.addEventListener('resize', function () {
+    follow();
+    var open = $('.hotspot.open', tour);
+    if (open) placeCard(open);
+  });
   pinQuery.addEventListener('change', setPin);
   setPin();
 
