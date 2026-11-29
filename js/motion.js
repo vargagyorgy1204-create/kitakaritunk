@@ -108,6 +108,19 @@
     });
   });
 
+  /* ---------- Safety band: heading words pop in, the text fades up ---------- */
+  (function () {
+    var band = document.querySelector('.safety-inner');
+    var tween = null;
+    var build = function () {
+      return tween || (tween = gsap.timeline({ paused: true })
+        .fromTo(band.querySelectorAll('.word'), { opacity: 0, y: 28, scale: 0.8 },
+          { opacity: 1, y: 0, scale: 1, duration: IN, stagger: STAGGER, ease: POP })
+        .fromTo(band.querySelector('p'), { opacity: 0, y: 24 }, { opacity: 1, y: 0, duration: IN, ease: 'power2.out' }, '-=0.2'));
+    };
+    replay(band, function () { if (tween) tween.play(); }, function () { build().pause(0); });
+  })();
+
   /* ---------- Counter ---------- */
   var counter = document.querySelector('.counter');
   var state = { value: 0 };
