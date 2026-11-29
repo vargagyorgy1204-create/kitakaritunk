@@ -69,10 +69,10 @@
     if (menu.classList.contains('open') && !e.target.closest('.header')) setMenu(false);
   });
 
-  /* ---------- Order buttons: price cards go to contact, the others to prices ---------- */
+  /* ---------- Order buttons: price cards and the round badge go to contact, the menu one to prices ---------- */
   $$('.cta-btn').forEach(function (btn) {
     btn.addEventListener('click', function () {
-      var target = document.getElementById(btn.closest('.price-card') ? 'kapcsolat' : 'arak');
+      var target = document.getElementById(btn.closest('.price-card') || btn.classList.contains('fab') ? 'kapcsolat' : 'arak');
       setMenu(false);
       target.scrollIntoView({ behavior: scrollBehavior });
     });
