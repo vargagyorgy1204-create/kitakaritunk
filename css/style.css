@@ -222,6 +222,7 @@ h2 {
 .promo-slide.is-active { opacity: 1; visibility: visible; transform: translateY(0); }
 .promo-slide.is-leaving { transform: translateY(-100%); }
 .promo-text { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.promo-short, .promo-b-short, .promo-c-short { display: none; }
 .promo-link {
   flex-shrink: 0;
   display: inline-flex;
@@ -1280,6 +1281,22 @@ h2 {
   .promo-bar-inner { padding: 0 4px; }
   .promo-slide { font-size: 12px; gap: 6px; }
   .promo-slide > svg { display: none; }
+  .promo-long { display: none; }
+  .promo-short { display: inline; }
+}
+
+/* Messages b and c are shortened only where the full text would be cut. */
+@media (max-width: 389px) {
+  .promo-b-long { display: none; }
+  .promo-b-short { display: inline; }
+}
+@media (max-width: 480px) and (prefers-reduced-motion: reduce) {
+  .promo-b-long { display: none; }
+  .promo-b-short { display: inline; }
+}
+@media (max-width: 389px) and (prefers-reduced-motion: reduce) {
+  .promo-c-long { display: none; }
+  .promo-c-short { display: inline; }
 }
 
 @media (max-width: 480px) {
