@@ -278,7 +278,22 @@ i.icon { display: inline-block; }
 .split-photo img { width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover; border-radius: var(--r-big); }
 .split-text p { color: var(--muted); margin-bottom: 20px; max-width: 60ch; }
 .points li { display: flex; align-items: center; gap: 14px; min-height: 56px; padding: 8px 0; border-top: 1px solid var(--line); font-weight: 600; }
-.points .icon { width: 26px; height: 26px; }
+.point-dot { flex-shrink: 0; display: flex; align-items: center; justify-content: center; width: 42px; height: 42px; border-radius: 50%; background: var(--yellow); color: var(--ink); }
+.points .icon { width: 22px; height: 22px; }
+
+/* ===== Agreement photo: wiped in, drifting, then stamped with a sticker ===== */
+.agreed { position: relative; view-timeline: --agreed block; }
+.agreed-frame { overflow: hidden; border-radius: var(--r-big); }
+.agreed-pan { scale: 1.06; }
+.agreed-pan img { border-radius: 0; }
+.seal { position: absolute; right: 8%; bottom: 16%; padding: 10px 22px; border-radius: var(--r-pill); background: var(--yellow); color: var(--ink); font-family: var(--display); font-size: 25px; font-weight: 800; white-space: nowrap; transform: rotate(-7deg); box-shadow: 0 8px 0 -2px rgba(0,0,0,.22), 0 18px 30px -10px rgba(0,0,0,.5); }
+@media (max-width: 720px) { .seal { padding: 7px 14px; font-size: 17px; } }
+@media (prefers-reduced-motion: no-preference) {
+  @supports ((animation-timeline: view()) and (animation-range: entry)) {
+    .agreed-pan { animation: agreed-drift linear both; animation-timeline: --agreed; }
+  }
+}
+@keyframes agreed-drift { from { translate: 0 -2.8%; } to { translate: 0 2.8%; } }
 
 /* ===== Safety: a compact dark band ===== */
 .safety { position: relative; padding: 72px 0; overflow: clip; background: var(--ink); color: #fff; text-align: center; }

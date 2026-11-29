@@ -121,6 +121,30 @@
     replay(band, function () { if (tween) tween.play(); }, function () { build().pause(0); });
   })();
 
+  /* ---------- Agreement section: photo wipes in and gets its sticker; list rows follow ---------- */
+  // Plays on the way down, resets once scrolled back above, so it can be watched again.
+  var onArrival = function (trigger, timeline) {
+    ScrollTrigger.create({
+      trigger: trigger, start: 'top 72%',
+      onEnter: function () { timeline.play(); },
+      onLeaveBack: function () { timeline.pause(0); }
+    });
+  };
+  (function () {
+    var photo = document.querySelector('.agreed');
+    onArrival(photo, gsap.timeline({ paused: true })
+      .fromTo(photo.querySelector('.agreed-frame'), { clipPath: 'polygon(0% 100%, 0% 100%, 0% 100%)' },
+        { clipPath: 'polygon(0% -100%, 200% 100%, 0% 100%)', duration: 0.85, ease: 'power2.inOut' })
+      .fromTo(photo.querySelector('img'), { scale: 1.12 }, { scale: 1, duration: 1.2, ease: 'power2.out' }, 0)
+      .fromTo(photo.querySelector('.seal'), { opacity: 0, scale: 2.2, rotation: -24 },
+        { opacity: 1, scale: 1, rotation: -7, duration: IN, ease: 'back.out(2.4)' }, 0.75));
+
+    var list = document.querySelector('.points');
+    onArrival(list, gsap.timeline({ paused: true })
+      .fromTo(list.children, { opacity: 0, y: 28 }, { opacity: 1, y: 0, duration: IN, stagger: 0.12, ease: 'power2.out' })
+      .fromTo(list.querySelectorAll('.point-dot'), { scale: 0.6 }, { scale: 1, duration: IN, stagger: 0.12, ease: POP }, 0.12));
+  })();
+
   /* ---------- Counter ---------- */
   var counter = document.querySelector('.counter');
   var state = { value: 0 };
