@@ -3,6 +3,55 @@ document.addEventListener('DOMContentLoaded', function () {
 
   if (window.lucide) window.lucide.createIcons();
 
+  /* ---------- Promo bar: rotating showcase messages ---------- */
+  var promoBar = document.getElementById('promoBar');
+  if (promoBar && !document.documentElement.classList.contains('promo-closed')) {
+    var slides = promoBar.querySelectorAll('.promo-slide');
+    var slidesBox = document.getElementById('promoSlides');
+    var pauseBtn = promoBar.querySelector('.promo-pause');
+    var current = 0, timer = null, userPaused = false, hovered = false, focused = false;
+
+    function showSlide(index) {
+      var old = slides[current];
+      current = (index + slides.length) % slides.length;
+      if (slides[current] === old) return;
+      old.classList.remove('is-active');
+      old.classList.add('is-leaving');
+      setTimeout(function () { old.classList.remove('is-leaving'); }, 450);
+      slides[current].classList.remove('is-leaving');
+      slides[current].classList.add('is-active');
+    }
+    function syncRotation() {
+      var run = !reduceMotion && !userPaused && !hovered && !focused;
+      clearInterval(timer);
+      timer = run ? setInterval(function () { showSlide(current + 1); }, 4000) : null;
+      // Announce changes only when they are not automatic.
+      slidesBox.setAttribute('aria-live', run ? 'off' : 'polite');
+    }
+
+    // Mouse only: on touch screens a tap would leave the bar stuck in "hover".
+    promoBar.addEventListener('pointerenter', function (e) { if (e.pointerType === 'mouse') { hovered = true; syncRotation(); } });
+    promoBar.addEventListener('pointerleave', function (e) { if (e.pointerType === 'mouse') { hovered = false; syncRotation(); } });
+    // Keyboard focus inside a message pauses; the control buttons do not, so "play" works.
+    slidesBox.addEventListener('focusin', function (e) { focused = e.target.matches(':focus-visible'); syncRotation(); });
+    slidesBox.addEventListener('focusout', function () { focused = false; syncRotation(); });
+
+    pauseBtn.addEventListener('click', function () {
+      userPaused = !userPaused;
+      pauseBtn.classList.toggle('is-paused', userPaused);
+      pauseBtn.setAttribute('aria-label', userPaused ? 'Váltakozás folytatása' : 'Váltakozás szüneteltetése');
+      syncRotation();
+    });
+    promoBar.querySelector('.promo-prev').addEventListener('click', function () { showSlide(current - 1); });
+    promoBar.querySelector('.promo-next').addEventListener('click', function () { showSlide(current + 1); });
+    promoBar.querySelector('.promo-close').addEventListener('click', function () {
+      clearInterval(timer);
+      document.documentElement.classList.add('promo-closed');
+      try { sessionStorage.setItem('promoBarClosed', '1'); } catch (e) {}
+    });
+    syncRotation();
+  }
+
   /* ---------- Mobile menu ---------- */
   var hamburger = document.querySelector('.hamburger');
   var mobileNav = document.querySelector('.mobile-nav');

@@ -11,8 +11,42 @@
 <link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🧼</text></svg>">
 <link rel="stylesheet" href="css/style.css">
+<script>
+  // Hide an already-closed promo bar before first paint.
+  try { if (sessionStorage.getItem('promoBarClosed')) document.documentElement.classList.add('promo-closed'); } catch (e) {}
+</script>
 </head>
 <body>
+
+<!-- ===================== PROMO BAR ===================== -->
+<div class="promo-bar" id="promoBar" role="region" aria-roledescription="körhinta" aria-label="Hírek és ajánlatok">
+  <div class="container promo-bar-inner">
+    <button type="button" class="promo-btn promo-prev" aria-label="Előző üzenet"><i data-lucide="chevron-left" class="icon icon--sm" aria-hidden="true"></i></button>
+    <div class="promo-slides" id="promoSlides" aria-live="off">
+      <div class="promo-slide is-active">
+        <i data-lucide="megaphone" class="icon icon--sm" aria-hidden="true"></i>
+        <span class="promo-text">Ide kerülhet az Ön akciója vagy hirdetése — például −15% az első takarításra.</span>
+      </div>
+      <div class="promo-slide">
+        <i data-lucide="code-xml" class="icon icon--sm" aria-hidden="true"></i>
+        <span class="promo-text">Ezt a weboldalt a VarBro készítette</span>
+        <a class="promo-link" href="https://varbro.pro" target="_blank" rel="noopener">→ varbro.pro</a>
+      </div>
+      <div class="promo-slide">
+        <i data-lucide="heart" class="icon icon--sm" aria-hidden="true"></i>
+        <span class="promo-text">Kövessen minket!</span>
+        <span class="promo-socials"><button type="button" class="social-btn promo-social" aria-label="Facebook (demó)"><span aria-hidden="true">FB</span></button><button type="button" class="social-btn promo-social" aria-label="Instagram (demó)"><span aria-hidden="true">IG</span></button><button type="button" class="social-btn promo-social" aria-label="TikTok (demó)"><span aria-hidden="true">TT</span></button></span>
+      </div>
+      <div class="promo-slide">
+        <i data-lucide="calendar-days" class="icon icon--sm" aria-hidden="true"></i>
+        <span class="promo-text">Itt egy fontos hír is helyet kaphat — például az ünnepi nyitvatartás.</span>
+      </div>
+    </div>
+    <button type="button" class="promo-btn promo-next" aria-label="Következő üzenet"><i data-lucide="chevron-right" class="icon icon--sm" aria-hidden="true"></i></button>
+    <button type="button" class="promo-btn promo-pause" aria-label="Váltakozás szüneteltetése"><span class="promo-icon-pause"><i data-lucide="pause" class="icon icon--sm" aria-hidden="true"></i></span><span class="promo-icon-play"><i data-lucide="play" class="icon icon--sm" aria-hidden="true"></i></span></button>
+    <button type="button" class="promo-btn promo-close" aria-label="Sáv bezárása"><i data-lucide="x" class="icon icon--sm" aria-hidden="true"></i></button>
+  </div>
+</div>
 
 <!-- ===================== HEADER ===================== -->
 <header class="site-header" id="top">
