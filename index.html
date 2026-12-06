@@ -310,7 +310,7 @@
         <span class="member-toggle" aria-hidden="true"><i data-lucide="plus" class="icon " aria-hidden="true"></i></span>
       </button>
     </div>
-    <a href="#ajanlat" class="link">Csatlakoznék takarítóként</a>
+    <a href="#elerhetoseg" class="link job-link">Csatlakoznék takarítóként</a>
   </div>
 </section>
 
@@ -441,11 +441,12 @@
     <div class="contact-grid">
       <div class="contact-info">
         <p class="lead">Kérjen ajánlatot az űrlapon vagy telefonon: adja meg a lakás vagy iroda méretét és az Önnek megfelelő időpontot.</p>
-        <ul class="contact-list">
+        <ul class="contact-list" id="elerhetoseg">
           <li data-pop><a href="tel:+36300000000"><i data-lucide="phone" class="icon " aria-hidden="true"></i>+36 30 000 0000</a></li>
-          <li data-pop><span><i data-lucide="map-pin" class="icon " aria-hidden="true"></i>Budapest, XIII. kerület</span></li>
+          <li data-pop><span><i data-lucide="map-pin" class="icon " aria-hidden="true"></i>Budapest, XIV. kerület</span></li>
         </ul>
-        <p>Takarítóink Budapest teljes területén és a fővárosi agglomerációban is vállalnak munkát. Takarítóként csatlakozna hozzánk? Hívjon minket telefonon.</p>
+        <p>Takarítóink Budapest teljes területén és a fővárosi agglomerációban is vállalnak munkát.</p>
+        <p class="job-line">Takarítóként csatlakozna hozzánk? Hívjon minket telefonon.</p>
       </div>
       <div class="quote" id="ajanlat">
         <span class="quote-sticker">demó űrlap</span>
@@ -483,6 +484,7 @@
           </div>
           <div class="field field--wide field--check">
             <label class="check" for="adatkezeles"><input id="adatkezeles" name="adatkezeles" type="checkbox" required><span>Hozzájárulok, hogy az adataimat az ajánlatkéréshez kezeljék.</span></label>
+            <p class="privacy-row">Részletek: <button type="button" class="privacy-open" aria-haspopup="dialog">adatkezelési tájékoztató</button></p>
             <p class="field-error" id="adatkezeles-hiba" hidden><i data-lucide="circle-alert" class="icon icon--sm" aria-hidden="true"></i><span>Az ajánlatkéréshez szükséges a hozzájárulása.</span></p>
           </div>
           <button type="submit" class="btn btn--big field--wide">Ajánlatot kérek</button>
@@ -509,15 +511,21 @@
       <div class="socials"><button type="button" class="social-btn " aria-label="Facebook (demó)" data-abbr="FB"></button><button type="button" class="social-btn " aria-label="Instagram (demó)" data-abbr="IG"></button><button type="button" class="social-btn " aria-label="WhatsApp (demó)" data-abbr="WA"></button><button type="button" class="social-btn " aria-label="Messenger (demó)" data-abbr="MS"></button></div>
       <p class="copyright">© 2026 kitakarítunk.</p>
     </div>
-    <div class="footer-col"><h2>Rólunk</h2><a href="#arak">Árak</a><a href="#szolgaltatasaink">Szolgáltatások</a><a href="#gyik">Kérdések</a><a href="#ajanlat">Munka</a></div>
+    <div class="footer-col"><h2>Rólunk</h2><a href="#arak">Árak</a><a href="#szolgaltatasaink">Szolgáltatások</a><a href="#gyik">Kérdések</a><a href="#elerhetoseg" class="job-link">Munka</a></div>
     <div class="footer-col"><h2>Szolgáltatásaink</h2><a href="#hogyan-takaritunk">Felújítás utáni takarítás</a><a href="#seo-content">Nagytakarítás</a><a href="#arak">Fenntartó takarítás</a><a href="#seo-content">Vegytisztítás</a></div>
-    <div class="footer-col"><h2>Kapcsolat</h2><a href="tel:+36300000000">+36 30 000 0000</a><p>Budapest, XIII. kerület</p></div>
+    <div class="footer-col"><h2>Kapcsolat</h2><a href="tel:+36300000000">+36 30 000 0000</a><p>Budapest, XIV. kerület</p></div>
   </div>
   <div class="wrap footer-bottom">
     <p>Ez egy koncepció weboldal: a cég, az elérhetőségek, a vélemények és a számadatok fiktívek.</p>
     <a class="varbro-pill" href="https://varbro.pro" target="_blank" rel="noopener">Made by VarBro</a>
   </div>
 </footer>
+
+<dialog class="privacy" id="adatkezelesi" aria-labelledby="adatkezelesi-cim" closedby="any" data-lenis-prevent>
+  <h2 id="adatkezelesi-cim">Adatkezelési tájékoztató</h2>
+  <p>Koncepció weboldal — ehhez a demóhoz nem tartozik valódi adatkezelési tájékoztató.</p>
+  <form method="dialog"><button class="btn" autofocus>Rendben</button></form>
+</dialog>
 
 <button type="button" class="cta-btn fab" aria-label="Takarítást rendelek" inert>
   <svg class="fab-ring" viewBox="0 0 100 100" aria-hidden="true" focusable="false"><defs><path id="fabCircle" d="M50 13a37 37 0 1 1-.01 0"/></defs><text><textPath href="#fabCircle" textLength="224" lengthAdjust="spacing">TAKARÍTÁST RENDELEK •</textPath></text></svg>

@@ -165,6 +165,28 @@
     link.addEventListener('click', function () { pickService(link.dataset.service); });
   });
 
+  /* ---------- Job links: land on the phone number and light up the line about applying ---------- */
+  var jobLine = $('.job-line');
+  var lit = null, watcher = null;
+  $$('.job-link').forEach(function (link) {
+    link.addEventListener('click', function () {
+      clearTimeout(lit);
+      jobLine.classList.remove('is-lit');
+      if (watcher) watcher.disconnect();
+      // Start once the line has scrolled into view, so the whole flash is seen.
+      watcher = new IntersectionObserver(function (entries) {
+        if (!entries[0].isIntersecting) return;
+        watcher.disconnect();
+        jobLine.classList.add('is-lit');
+        lit = setTimeout(function () { jobLine.classList.remove('is-lit'); }, 2600);
+      }, { threshold: 1 });
+      watcher.observe(jobLine);
+    });
+  });
+
+  /* ---------- Privacy notice: a native modal (Esc closes it and focus returns by itself) ---------- */
+  $('.privacy-open').addEventListener('click', function () { $('.privacy').showModal(); });
+
   /* ---------- Demo social buttons: a small pop, nothing opens ---------- */
   $$('.social-btn').forEach(function (btn) {
     btn.addEventListener('click', function () {
