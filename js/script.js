@@ -69,13 +69,100 @@
     if (menu.classList.contains('open') && !e.target.closest('.header')) setMenu(false);
   });
 
-  /* ---------- Order buttons (menu, price cards, round badge) all go to contact ---------- */
+  /* ---------- Order buttons (menu, price cards, round badge) all go to the quote form ---------- */
   $$('.cta-btn').forEach(function (btn) {
     btn.addEventListener('click', function () {
-      var target = document.getElementById('kapcsolat');
+      var target = document.getElementById('ajanlat');
+      var card = btn.closest('.price-card');
+      // A price card carries over what is being priced: subscription or one-off.
+      if (card) pickService($('.bill[data-billing="subscription"]').getAttribute('aria-pressed') === 'true' ? 'Előfizetéses rendszeres takarítás' : 'Alap takarítás');
       setMenu(false);
       target.scrollIntoView({ behavior: scrollBehavior });
     });
+  });
+
+  /* ---------- Demo quote form: checked here, never sent anywhere ---------- */
+  var form = $('.quote-form');
+  var done = $('.quote-done');
+  var announce = $('.quote-announce');
+  var today = function () {
+    var d = new Date();
+    return new Date(d.getTime() - d.getTimezoneOffset() * 60000).toISOString().slice(0, 10);
+  };
+  form.elements.idopont.min = today();
+  // Each returns an error message, or nothing when the value is fine.
+  var checks = {
+    nev: function (v) { if (v.trim().length < 2) return 'Kérjük, adja meg a nevét.'; },
+    telefon: function (v) {
+      // Hungarian mobile: +36 / 0036 / 06, then 20, 30, 31, 50 or 70 and seven digits.
+      if (!/^(\+36|0036|06)(20|30|31|50|70)\d{7}$/.test(v.replace(/[\s\-\/().]/g, ''))) return 'Magyar mobilszámot adjon meg, például: +36 30 000 0000.';
+    },
+    szolgaltatas: function (v) { if (!v) return 'Kérjük, válasszon szolgáltatást.'; },
+    alapterulet: function (v) { if (!/^\d+$/.test(v) || v < 10 || v > 2000) return 'Az alapterületet 10 és 2000 m² között adja meg.'; },
+    idopont: function (v) {
+      if (!v) return 'Kérjük, válasszon időpontot.';
+      if (v < today()) return 'A kívánt időpont nem lehet a múltban.';
+    },
+    adatkezeles: function (v, el) { if (!el.checked) return 'Az ajánlatkéréshez szükséges a hozzájárulása.'; }
+  };
+  var showError = function (el, message) {
+    var box = document.getElementById(el.id + '-hiba');
+    el.setAttribute('aria-invalid', String(!!message));
+    // The message is only linked while it is visible, so it is never read out early.
+    if (message) { $('span', box).textContent = message; el.setAttribute('aria-describedby', box.id); }
+    else el.removeAttribute('aria-describedby');
+    box.hidden = !message;
+  };
+  var validate = function (el) {
+    var message = checks[el.id](el.value, el);
+    showError(el, message);
+    return message;
+  };
+  var edited = new WeakSet();
+  Object.keys(checks).forEach(function (id) {
+    var el = form.elements[id];
+    el.setAttribute('aria-invalid', 'false');
+    // Complain only after a field was edited and left; stop as soon as it is fixed.
+    el.addEventListener('input', function () {
+      edited.add(el);
+      if (el.getAttribute('aria-invalid') === 'true' && !checks[id](el.value, el)) showError(el);
+    });
+    el.addEventListener('change', function () {
+      edited.add(el);
+      if (el.type === 'checkbox' || el.tagName === 'SELECT') validate(el);
+    });
+    el.addEventListener('blur', function () {
+      if (!edited.has(el)) return;
+      var message = validate(el);
+      announce.textContent = message ? el.labels[0].textContent.trim() + ': ' + message : '';
+    });
+  });
+  var refresh = function () { if (window.ScrollTrigger) window.ScrollTrigger.refresh(); };
+  form.addEventListener('submit', function (e) {
+    e.preventDefault();
+    var wrong = Object.keys(checks).map(function (id) { return form.elements[id]; }).filter(function (el) { return validate(el); });
+    announce.textContent = '';
+    if (wrong.length) { wrong[0].focus(); refresh(); return; }
+    done.style.minHeight = form.offsetHeight + 'px';
+    form.reset();
+    form.hidden = true;
+    done.hidden = false;
+    done.focus({ preventScroll: true });
+    refresh();
+  });
+  var reopen = function () {
+    done.hidden = true;
+    form.hidden = false;
+    refresh();
+  };
+  $('.quote-again').addEventListener('click', function () { reopen(); form.elements.nev.focus(); });
+  var pickService = function (name) {
+    if (!done.hidden) reopen();
+    form.elements.szolgaltatas.value = name;
+    showError(form.elements.szolgaltatas);
+  };
+  $$('[data-service]').forEach(function (link) {
+    link.addEventListener('click', function () { pickService(link.dataset.service); });
   });
 
   /* ---------- Demo social buttons: a small pop, nothing opens ---------- */

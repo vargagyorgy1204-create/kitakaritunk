@@ -19,3 +19,5 @@ VarBro portfolio demo. A CONCEPT, not a real client. Static HTML/CSS/JS, GitHub 
 ## Demo honesty
 
 - Demo sites show no e-mail address — phone placeholder + form only.
+- Demo addresses are a district only, no street (e.g. "Budapest, XIII. kerület").
+- The quote form is a demo: it must never send or store anything.
