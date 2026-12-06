@@ -15,3 +15,7 @@ VarBro portfolio demo. A CONCEPT, not a real client. Static HTML/CSS/JS, GitHub 
 ## Icons
 
 - Lucide is pinned (`lucide@1.73.0`, `dist/umd/lucide.min.js`, with an SRI hash in `index.html`). Do not switch it back to `@latest`; this overrides the global rule. To upgrade, change the version and the hash together.
+
+## Demo honesty
+
+- Demo sites show no e-mail address — phone placeholder + form only.
